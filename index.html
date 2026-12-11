@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Parkhi Shah, a junior at NYU studying Information Systems Management, interested in all things analytics. Experience, projects and how to get in touch.">
+<meta name="theme-color" content="#F7F3F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2395465F%22/%3E%3Ctext x=%2232%22 y=%2245%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2238%22 font-weight=%22600%22 text-anchor=%22middle%22 fill=%22%23F7F3F4%22%3EP%3C/text%3E%3C/svg%3E">
+<title>Parkhi Shah · Information Systems Management at NYU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Funnel+Display:wght@400;500&display=swap">
+<style>
+:root{--rose:#95465F;--blush:#EEDFE3;--plum:#3B2938;--mist:#F7F3F4;--honey:#D8AC68;--sage:#5E7F7B;--sage-tint:#DCE6E3;
+--display:"Funnel Display",sans-serif;--body:"Figtree",sans-serif;--gutter:clamp(1.25rem,5vw,5rem);--pad:clamp(5rem,10vw,9rem)}
+*{box-sizing:border-box;margin:0}
+html{scrollbar-color:var(--rose) var(--mist);overflow-x:clip}
+body{font:400 1.125rem/1.6 var(--body);color:var(--plum);background:var(--mist);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--honey);color:var(--plum)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+p{max-width:58ch;text-wrap:pretty}
+dd,li{text-wrap:pretty}
+html:not(.anim) .cue{visibility:hidden}
+.big{font-size:clamp(2.6rem,6vw,5.6rem);color:var(--rose)}
+.ph{background:var(--blush);display:grid;place-content:center;text-align:center;padding:1rem;font-size:1rem;line-height:1.4;font-weight:500}
+
+/* ---------- Opening ---------- */
+.open{position:relative}
+.frame{position:relative;overflow:clip}
+.hero{min-height:100vh;min-height:100svh;padding:clamp(1.5rem,3vw,2.5rem) var(--gutter) clamp(1.5rem,4vh,2.5rem);display:flex;flex-direction:column;justify-content:space-between}
+.facts{display:flex;justify-content:space-between;gap:.2rem 2rem;font-size:clamp(1.15rem,1.7vw,1.5rem);font-weight:500;line-height:1.35}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;font-weight:500}
+.name{font-size:clamp(4.2rem,13vw,13.5rem);line-height:.88;letter-spacing:-.045em;color:var(--rose);position:relative;z-index:2}
+.name span{display:block}
+.threads{position:absolute;top:0;left:0;width:100%;height:100vh;height:100svh;pointer-events:none;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.anim .open{height:270vh;height:270svh}
+.anim .frame{position:sticky;top:0;height:100vh;height:100svh}
+.anim .hero,.anim .measure{position:absolute;inset:0}
+.anim .measure{display:flex;flex-direction:column;justify-content:center;padding-block:1.5rem}
+.anim .measure header{margin-bottom:clamp(1.5rem,4vh,3rem)}
+
+/* ---------- Chart ---------- */
+.measure{padding:var(--pad) var(--gutter)}
+.measure header{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.5rem clamp(2rem,6vw,6rem);align-items:end;margin-bottom:clamp(3rem,6vw,5rem)}
+.chart{margin:0}
+.plot{position:relative;display:grid;gap:.9rem;padding:3rem 0 1.6rem}
+.yr{position:absolute;top:0;bottom:0;border-left:1px solid color-mix(in srgb,var(--plum) 14%,transparent)}
+.row{position:relative;height:2.6rem}
+.rib{position:absolute;inset:0 auto 0 var(--a);width:var(--w);border-radius:3px;background:var(--c)}
+.lab{position:absolute;top:50%;translate:0 -50%;right:calc(100% - var(--a) + 1rem);text-align:right;line-height:1.25;white-space:nowrap}
+.lab.after{right:auto;left:calc(var(--a) + var(--w) + 1rem);text-align:left}
+.row.above{height:auto;padding-top:2.9rem}
+.row.above .rib{position:relative;inset:auto;display:block;height:2.6rem;margin-left:var(--a)}
+.row.above .lab{top:0;translate:none;left:var(--a);right:auto;text-align:left}
+.lab b{display:block;font-weight:600}.lab span{font-size:1rem}
+.note{position:absolute;left:var(--a);width:var(--w);top:0;bottom:0;background:color-mix(in srgb,var(--honey) 20%,transparent)}
+.note span{position:absolute;right:0;left:0;top:.35rem;font-weight:600;padding-right:.5rem;text-align:right}
+.axis{position:relative;height:2.2rem;border-top:1.5px solid var(--plum)}
+.axis span{position:absolute;top:.4rem;padding-left:.5rem;font-weight:600;font-variant-numeric:tabular-nums;border-left:1.5px solid var(--plum);line-height:1.2;margin-top:-.4rem;padding-top:.4rem}
+figcaption{font-size:1rem}
+
+/* ---------- Hello ---------- */
+.hello{padding:var(--pad) clamp(1.25rem,9vw,11rem);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(2rem,7vw,7rem);align-items:center}
+.polaroid{background:#FFFDFB;padding:clamp(.8rem,1.4vw,1.1rem) clamp(.8rem,1.4vw,1.1rem) 0;border-radius:3px;box-shadow:0 1px 2px rgba(59,41,56,.12),0 22px 40px -18px rgba(59,41,56,.45);rotate:-3deg;transition:rotate .5s cubic-bezier(.16,1,.3,1),translate .5s cubic-bezier(.16,1,.3,1);max-width:26rem;justify-self:center;width:100%}
+.polaroid:hover{rotate:-1deg;translate:0 -4px}
+.hello .portrait{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;background:#111}
+.polaroid figcaption{font:500 clamp(1.1rem,1.6vw,1.35rem)/1 var(--display);color:var(--plum);text-align:center;padding:clamp(1.1rem,2vw,1.6rem) 0 clamp(1.4rem,2.4vw,2rem)}
+.hello h2{font-size:clamp(2.4rem,4.4vw,4.6rem);margin-bottom:1.5rem;color:var(--rose)}
+
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2rem;border-top:1.5px solid color-mix(in srgb,var(--plum) 25%,transparent);padding-top:1.6rem;margin-top:2.25rem}
+.kit .wide{grid-column:1/-1}.kit dt{font-weight:600;color:var(--rose)}.kit dd{margin:0;line-height:1.45}
+
+/* ---------- Work ---------- */
+.work{padding:var(--pad) var(--gutter)}
+.work header{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.cards{list-style:none;padding:.5rem 0 1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,2.4vw,2rem) clamp(1rem,2vw,1.75rem)}
+.card{position:relative;background:#fff;border:1px solid color-mix(in srgb,var(--plum) 12%,transparent);border-radius:10px;padding:1.4rem 1.25rem 1.5rem;display:flex;flex-direction:column;gap:.35rem;
+ box-shadow:0 1px 2px rgba(59,41,56,.06),0 10px 24px -14px rgba(59,41,56,.22);rotate:var(--r,0deg);transition:rotate .45s cubic-bezier(.16,1,.3,1),translate .45s cubic-bezier(.16,1,.3,1),box-shadow .45s}
+.card:nth-child(odd){--r:-1.2deg}.card:nth-child(even){--r:1deg;translate:0 .9rem}
+.card:hover{rotate:0deg;translate:0 -.4rem;box-shadow:0 2px 4px rgba(59,41,56,.06),0 22px 34px -16px rgba(59,41,56,.3)}
+.card::before{content:"";height:5px;width:2.25rem;border-radius:3px;background:var(--c);margin-bottom:.8rem}
+.card h3{font-size:1.35rem;letter-spacing:-.02em;line-height:1.1}
+.card .role{font-weight:600;font-size:1rem;line-height:1.3}
+.card time{font-size:.95rem;color:#6E5A69;font-variant-numeric:tabular-nums}
+.card p{margin-top:.6rem;font-size:1rem;line-height:1.45}
+/* ---------- Projects ---------- */
+.projects{padding:var(--pad) var(--gutter)}
+.projects header{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.plist{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.9rem,1.6vw,1.4rem);align-items:stretch}
+.pcard{display:flex;flex-direction:column;background:#fff;border:1px solid color-mix(in srgb,var(--plum) 12%,transparent);border-radius:12px;box-shadow:0 1px 2px rgba(59,41,56,.06),0 10px 24px -16px rgba(59,41,56,.25);transition:box-shadow .35s,border-color .35s}
+.pcard:hover{border-color:color-mix(in srgb,var(--rose) 45%,transparent);box-shadow:0 2px 4px rgba(59,41,56,.06),0 18px 30px -16px rgba(59,41,56,.32)}
+.ptoggle{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:.55rem;width:100%;flex:1;padding:1.4rem 1.4rem 1.2rem;border-radius:12px;min-height:17rem}
+.ptoggle:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.pmeta time{display:block;font-weight:600;color:var(--rose);font-variant-numeric:tabular-nums;font-size:.95rem}
+.pmeta .where{display:block;font-size:.9rem;color:#6E5A69;line-height:1.35;margin-top:.15rem}
+.pcard h3{font-size:clamp(1.25rem,1.7vw,1.55rem);letter-spacing:-.025em;line-height:1.1}
+.fig{margin-top:auto}
+.fig b{display:block;font:500 clamp(2rem,2.8vw,2.6rem)/1 var(--display);letter-spacing:-.04em;color:var(--rose);font-variant-numeric:tabular-nums}
+.fig span{display:block;font-size:.9rem;line-height:1.35;margin-top:.35rem}
+.more{display:flex;align-items:center;justify-content:space-between;font-size:.9rem;font-weight:600;color:var(--plum);border-top:1px solid color-mix(in srgb,var(--plum) 12%,transparent);padding-top:.8rem;margin-top:.4rem}
+.more i{position:relative;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--blush);transition:rotate .4s cubic-bezier(.16,1,.3,1),background .25s}
+.more i::before,.more i::after{content:"";position:absolute;left:50%;top:50%;width:.7rem;height:2px;margin:-1px 0 0 -.35rem;background:var(--plum);border-radius:2px}
+.more i::after{rotate:90deg}
+.ptoggle:hover .more i{background:color-mix(in srgb,var(--rose) 25%,var(--blush))}
+.label-open{display:none}
+.pcard.is-open{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);border-color:color-mix(in srgb,var(--rose) 45%,transparent)}
+.pcard.is-open .ptoggle{min-height:0;padding:clamp(1.6rem,3vw,2.4rem)}
+.pcard.is-open h3{font-size:clamp(1.7rem,2.8vw,2.6rem)}
+.pcard.is-open .fig b{font-size:clamp(2.6rem,4.4vw,4rem)}
+.pcard.is-open .more i{rotate:45deg}
+.pcard.is-open .label-open{display:inline}.pcard.is-open .label-closed{display:none}
+.pdetail{padding:clamp(1.6rem,3vw,2.4rem) clamp(1.6rem,3vw,2.4rem) clamp(1.6rem,3vw,2.4rem) 0;align-self:center}
+.pdetail p{font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.6}
+.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem}
+.tags li{font-size:.85rem;font-weight:600;padding:.2rem .65rem;border-radius:99px;background:var(--blush)}
+
+/* ---------- Outside class ---------- */
+.outside{padding:var(--pad) var(--gutter)}
+.outside>header{margin-bottom:clamp(3rem,6vw,5rem)}
+.outside>header p{margin-top:1rem}
+.hobby{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(2.5rem,5vw,4.5rem);border-top:1.5px solid color-mix(in srgb,var(--plum) 14%,transparent)}
+.hobby h3{font-size:clamp(2rem,3.4vw,3.2rem);margin-bottom:1rem;color:var(--plum)}
+.hobby .hint{margin-top:1.25rem;font-size:1rem;color:#6E5A69}
+.season{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1.25rem}
+.viz{aspect-ratio:4/3;border-radius:10px;overflow:hidden;margin-bottom:.8rem}.viz svg{display:block;width:100%;height:100%}
+.season p{font-size:1rem;line-height:1.45}.season b{display:block;font-weight:600;color:var(--plum);margin-bottom:.2rem}
+
+/* bookshelf */
+.reading{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.reading .copy{order:2}
+.shelfwrap{display:grid;gap:2rem;min-width:0}.hobby>*{min-width:0}
+.shelf{display:flex;align-items:flex-end;gap:5px;padding:2rem 1.25rem 0;border-bottom:12px solid var(--plum);border-radius:0 0 4px 4px;box-shadow:0 14px 18px -14px rgba(59,41,56,.55);min-height:19rem}
+.spine{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:var(--w,3rem);height:var(--h,15rem);background:var(--c);color:var(--ink,#fff);border-radius:3px 3px 1px 1px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;padding:1rem 0;
+ font:500 .9rem/1 var(--display);letter-spacing:-.01em;position:relative;box-shadow:inset -5px 0 8px -4px rgba(0,0,0,.25),inset 4px 0 6px -4px rgba(255,255,255,.3);transition:translate .4s cubic-bezier(.16,1,.3,1)}
+.spine::before,.spine::after{content:"";position:absolute;left:5px;right:5px;border-top:1.5px solid currentColor;opacity:.45}
+.spine::before{top:12px}.spine::after{bottom:12px}
+.spine:hover{translate:0 -8px}
+.spine[aria-pressed="true"]{translate:0 -18px}
+.spine:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.spine.lean{rotate:9deg;transform-origin:bottom left;margin-left:10px}
+.bookview{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:1rem;perspective:900px;max-width:30rem}
+.cover,.backcover{aspect-ratio:2/3;border-radius:3px 8px 8px 3px;padding:1.4rem;display:flex;flex-direction:column}
+.cover{background:var(--c,var(--rose));color:var(--ink,#fff);justify-content:space-between;box-shadow:inset 8px 0 10px -8px rgba(0,0,0,.35),0 16px 26px -16px rgba(59,41,56,.6)}
+.cover{position:relative;overflow:hidden}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover img[src=""],.cover img.fail{display:none}.cover img:not(.fail)~*{opacity:0}
+.cover b{font:500 clamp(1.4rem,2.2vw,1.9rem)/1.05 var(--display);letter-spacing:-.02em}
+.cover small{font-size:.85rem;opacity:.85}
+.backcover{aspect-ratio:auto;background:#fff;border:1px solid color-mix(in srgb,var(--plum) 12%,transparent);gap:.75rem}
+.backcover span{font-weight:600;color:var(--rose)}
+.backcover p{font-size:1rem;line-height:1.5}
+
+/* record player */
+.music{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.player{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:center}
+.deck{position:relative;aspect-ratio:6/5;background:linear-gradient(160deg,#EFE4E8,#E3D2D8);border-radius:20px;box-shadow:0 2px 0 rgba(255,255,255,.7) inset,0 24px 40px -24px rgba(59,41,56,.55)}
+.platter{position:absolute;left:7%;top:50%;translate:0 -50%;width:72%;aspect-ratio:1;border-radius:50%;background:#CDBAC1;box-shadow:inset 0 2px 6px rgba(0,0,0,.2)}
+.record{position:absolute;inset:3%;border-radius:50%;background:repeating-radial-gradient(circle,#231A20 0 1.5px,#30252C 1.5px 3px);box-shadow:0 4px 10px rgba(0,0,0,.35);display:grid;place-items:center;transition:opacity .4s}
+.record::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 40deg,rgba(255,255,255,.12) 55deg,transparent 70deg 220deg,rgba(255,255,255,.08) 235deg,transparent 250deg)}
+.label{width:36%;aspect-ratio:1;border-radius:50%;background:var(--rose) var(--art,none) center/cover;color:#fff;display:grid;place-content:center;text-align:center;padding:.4rem;font:500 .8rem/1.15 var(--display);position:relative}
+.label::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#E3D2D8}
+.deck.playing .record{animation:spin 1.8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.arm{position:absolute;right:6%;top:8%;width:30%;height:78%;transform-origin:78% 9%;rotate:-14deg;transition:rotate 1s cubic-bezier(.65,0,.35,1);overflow:visible;fill:none;stroke:var(--plum);stroke-linecap:round}
+.deck.playing .arm{rotate:14deg}
+.sleeves{display:grid;gap:.3rem}
+.sleeve{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:2.9rem 1fr auto;gap:.8rem;align-items:center;padding:.4rem .6rem .4rem .4rem;border-radius:8px;border:1.5px solid transparent;transition:background .25s,border-color .25s}
+.sleeve:hover{background:#fff}
+.sleeve[aria-pressed="true"]{background:#fff;border-color:var(--rose)}
+.sleeve:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.sleeve img{width:2.9rem;aspect-ratio:1;border-radius:3px;object-fit:cover;background:var(--blush)}
+.sleeve span{font-size:.9rem;color:#6E5A69;line-height:1.3;min-width:0}.sleeve b{display:block;font-weight:600;color:var(--plum);font-size:1rem}
+.sleeve em{font-style:normal;font-size:.85rem;font-weight:600;color:var(--rose)}
+.now{font-size:1rem;margin-top:.5rem;min-height:1.6em}
+
+/* ---------- End ---------- */
+.end{background:var(--plum);color:var(--mist);padding:clamp(5rem,10vw,9rem) var(--gutter);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(3rem,6vw,6rem);align-items:center}
+.end h2{font-size:clamp(3rem,7vw,6.5rem);color:#EBD3D9;margin-bottom:1.25rem}
+.end>div>p{color:#E3D5DE;margin-bottom:2rem}
+.links{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;font-weight:500}
+.end a{color:inherit;text-decoration:underline color-mix(in srgb,var(--honey) 80%,transparent) 1.5px;text-underline-offset:.3em;transition:color .2s}
+.end a:hover{color:var(--honey)}
+
+.mail{--e:#EFDDE2;position:relative;width:min(100%,32rem);aspect-ratio:8/5;margin:clamp(9rem,14vw,11rem) auto 0;perspective:1200px;transition:translate .5s cubic-bezier(.16,1,.3,1)}
+.mail:not(.is-open):hover{translate:0 -6px}
+.back,.pocket,.flap{position:absolute;inset:0;border-radius:6px}
+.back{background:#D9BEC6;box-shadow:0 30px 50px -24px rgba(0,0,0,.6)}
+.letter{position:absolute;left:5%;right:5%;top:6%;height:88%;z-index:1;background:#FFFDFC;color:var(--plum);border-radius:4px;padding:clamp(1.1rem,3vw,1.75rem);
+ display:flex;flex-direction:column;gap:.6rem;transition:translate .7s cubic-bezier(.16,1,.3,1) .15s;box-shadow:0 2px 8px rgba(59,41,56,.12)}
+.letter h3{font-size:clamp(1.5rem,2.6vw,1.9rem);color:var(--rose)}
+.letter .addr{font-weight:500;font-size:clamp(1rem,1.8vw,1.15rem);word-break:break-word}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.3rem}
+.btns button,.btns a{font:600 1rem var(--body);padding:.6rem 1rem;border-radius:8px;border:1.5px solid var(--plum);background:none;color:var(--plum);cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.btns a{background:var(--plum);color:var(--mist)}
+.btns button:hover{background:var(--blush)}.btns a:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.btns a.li{background:none;border-color:transparent;color:var(--plum);text-decoration:underline;text-underline-offset:.25em;padding-inline:.4rem}.btns a.li:hover{background:none;color:var(--rose)}
+.pocket{z-index:2;background:linear-gradient(var(--e),#E9D3DA);
+ clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.flap{z-index:3;background:#E6CFD6;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .5s cubic-bezier(.65,0,.35,1),z-index 0s .25s}
+.to{position:absolute;z-index:4;left:7%;bottom:9%;color:var(--plum);line-height:1.2;pointer-events:none}
+.to b{display:block;font:500 clamp(1.25rem,2.4vw,1.6rem) var(--display);letter-spacing:-.02em}
+.stamp{position:absolute;z-index:4;right:6%;bottom:10%;width:3.4rem;height:4rem;background:var(--rose);outline:2px dashed #fff;outline-offset:-5px;display:grid;place-items:center;color:#fff;font:500 1.8rem var(--display);pointer-events:none}
+.stamp::after{content:"";position:absolute;width:4.4rem;height:4.4rem;border:2px solid rgba(59,41,56,.45);border-radius:50%;left:-2.6rem;top:-1.2rem}
+.opener{position:absolute;inset:0;z-index:5;background:none;border:0;border-radius:6px;cursor:pointer}
+.opener span{position:absolute;left:50%;top:calc(100% + 1.2rem);translate:-50% 0;white-space:nowrap;color:#E3D5DE;font:500 1rem var(--body)}
+.mail.is-open .flap{transform:rotateX(180deg);z-index:0}
+.mail.is-open .letter{translate:0 -66%}
+.mail.is-open .opener{display:none}
+/* ---------- Side thread ---------- */
+.rail{--ink:var(--plum);--hi:var(--rose);--bg:#fff;position:fixed;z-index:20;right:clamp(.55rem,2vw,2rem);top:50%;height:min(58vh,26rem);width:12px;translate:0 -46%;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s,translate .6s cubic-bezier(.16,1,.3,1)}
+.rail.show{opacity:1;visibility:visible;translate:0 -50%}
+.rail.dark{--ink:#E3D5DE;--hi:var(--honey);--bg:var(--plum)}
+.curl{position:absolute;bottom:100%;left:50%;width:22px;translate:-50% 2px;fill:none;stroke:var(--hi);stroke-width:2.2;stroke-linecap:round;transition:stroke .3s}
+.track{position:absolute;left:5px;top:0;bottom:0;width:0;border-left:2px dashed color-mix(in srgb,var(--ink) 45%,transparent);transform-origin:top;scale:1 0;transition:scale .9s cubic-bezier(.16,1,.3,1) .1s}
+.rail.show .track{scale:1 1}
+.fill{position:absolute;left:-2px;top:0;width:2px;height:calc(var(--f,0)*100%);background:var(--hi);transition:background .3s}
+.rail ol{list-style:none;padding:0;margin:0}
+.rail li{position:absolute;left:0;top:calc(var(--k) / (var(--n) - 1) * 100%);translate:0 -50%}
+.rail a{display:block;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);transition:background .25s,border-color .25s,scale .25s}
+.rail a::before{content:"";position:absolute;inset:-12px -6px -12px -12px}
+.rail li.done a{background:var(--hi);border-color:var(--hi)}
+.rail li.on a{background:var(--hi);border-color:var(--hi);scale:1.35}
+.rail span{position:absolute;right:calc(100% + .85rem);top:50%;translate:.4rem -50%;white-space:nowrap;font-size:.9rem;font-weight:600;color:var(--plum);background:#fff;border:1px solid color-mix(in srgb,var(--plum) 14%,transparent);border-radius:5px;padding:.15rem .6rem;opacity:0;pointer-events:none;transition:opacity .25s,translate .35s cubic-bezier(.16,1,.3,1);box-shadow:0 6px 14px -8px rgba(59,41,56,.35)}
+.rail li.on span,.rail:hover span,.rail a:focus-visible span{opacity:1;translate:0 -50%}
+.rail li.on span{color:var(--rose)}
+@media (min-width:1100px){.measure,.hello,.work,.projects,.outside,.end{padding-right:max(var(--gutter),9rem)}}
+@media (min-width:761px) and (max-width:1099px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.rail{height:min(48vh,20rem)}.rail li.on span{opacity:0}.rail li.on.flash span,.rail:hover li.on span{opacity:1;translate:0 -50%}.rail:hover span{opacity:0}}
+
+@media (max-width:760px){
+ .name{font-size:25vw}.facts{flex-direction:column}.foot{flex-direction:column;align-items:flex-start;gap:1rem}
+ .kit{grid-template-columns:none}
+ .hobby,.reading,.music,.player,.bookview{grid-template-columns:minmax(0,1fr)}.reading .copy{order:0}
+ .shelf{overflow-x:auto;min-height:17rem;padding-inline:.75rem}.spine{height:calc(var(--h) * .78);width:calc(var(--w) * .85)}
+ .bookview{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.backcover{aspect-ratio:auto}
+ .plist{grid-template-columns:minmax(0,1fr)}.ptoggle{min-height:0}.pcard.is-open{display:block}.pdetail{padding:0 1.4rem 1.4rem}
+ .hello,.measure header{grid-template-columns:minmax(0,1fr)}
+ .hello{gap:2.5rem;padding-inline:var(--gutter)}.polaroid{width:82%;max-width:20rem}
+ .measure{padding-right:2.25rem}.measure header p{display:none}.anim .measure header{margin-bottom:.5rem}
+ .plot{gap:.55rem;padding-top:3rem;padding-bottom:.8rem}.row{height:auto;padding-top:2.75rem}
+ .rib{position:relative;inset:auto;display:block;height:1.4rem;margin-left:var(--a)}
+ .row.above .rib{height:1.4rem}
+ .lab{top:0;translate:0;right:0}.lab.after{left:0}.lab span{font-size:.95rem}
+ .axis span{padding-left:.3rem;font-size:1rem}.note span{white-space:nowrap;text-align:center;padding:0}
+ .cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gutter));padding:.75rem var(--gutter) 1.75rem;scroll-padding:var(--gutter)}.card{scroll-snap-align:start}
+ .season{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);scroll-padding:var(--gutter)}
+ .season li{scroll-snap-align:start}
+ .end{grid-template-columns:minmax(0,1fr)}.mail{margin-top:11rem}.mail.is-open .letter{translate:0 -82%}.letter{gap:.45rem}.btns button,.btns a{padding:.5rem .8rem;font-size:.95rem}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="open">
+ <div class="frame">
+  <div class="hero">
+   <div class="facts"><p>Information Systems Management at NYU</p><p>Currently in New York City</p></div>
+   <div class="foot"><h1 class="name"><span>Parkhi</span><span>Shah</span></h1><p class="cue">Scroll to untangle</p></div>
+  </div>
+  <section class="measure" id="experience">
+   <header><h2 class="big">My experience, in order.</h2>
+   <p>Six roles since 2023. For most of 2026 I held three of them at the same time, alongside my degree.</p></header>
+   <figure class="chart">
+    <div class="plot">
+     <i class="yr" style="left:25%"></i><i class="yr" style="left:50%"></i><i class="yr" style="left:75%"></i>
+     <div class="note" style="--a:72.92%;--w:18.75%"><span>3 at once</span></div>
+     <div class="row" style="--a:8.33%;--w:4.17%;--c:#D2A45E"><div class="rib"></div><div class="lab after"><b>ShahTC</b><span>May to Jun 2023</span></div></div>
+     <div class="row" style="--a:50%;--w:41.67%;--c:#5E7F7B"><div class="rib"></div><div class="lab"><b>Kulkarni Theatre</b><span>Jan 2025 to Aug 2026</span></div></div>
+     <div class="row" style="--a:54.17%;--w:37.5%;--c:#5B4660"><div class="rib"></div><div class="lab"><b>Global Engagement Office</b><span>Mar 2025 to Aug 2026</span></div></div>
+     <div class="row above" style="--a:58.33%;--w:8.33%;--c:#A85F78"><div class="rib"></div><div class="lab"><b>Ingredientz.co</b><span>May to Aug 2025</span></div></div>
+     <div class="row" style="--a:72.92%;--w:18.75%;--c:#7F8AA5"><div class="rib"></div><div class="lab"><b>PAWS Ambassador</b><span>Dec 2025 to Aug 2026</span></div></div>
+     <div class="row" style="--a:93.75%;--w:6.25%;--c:#C17A52"><div class="rib"></div><div class="lab"><b>Skirball Center, NYU</b><span>Oct 2026 to now</span></div></div>
+    </div>
+    <div class="axis" aria-hidden="true"><span style="left:0">2023</span><span style="left:25%">2024</span><span style="left:50%">2025</span><span style="left:75%">2026</span></div>
+    <figcaption class="sr">Timeline of six roles from 2023 to 2026.</figcaption>
+   </figure>
+  </section>
+  <svg class="threads" aria-hidden="true"></svg>
+ </div>
+</section>
+
+<section class="hello" id="about">
+ <figure class="polaroid"><img class="portrait" src="portrait.jpg" width="999" height="1250" alt="Parkhi Shah, smiling, in glasses and a white T-shirt" loading="lazy" decoding="async"><figcaption>Hi from New York</figcaption></figure>
+ <div>
+  <h2>Hi! I am Parkhi.</h2>
+  <p>I am a junior at NYU studying Information Systems Management, and I am interested in all things analytics. Over the years I have worked a wide variety of on-campus jobs and gotten a lot of experience in customer service, data analysis and leadership.</p>
+  <dl class="kit">
+   <div><dt>Graduating</dt><dd>May 2028</dd></div>
+   <div><dt>GPA</dt><dd>3.77, Dean’s List</dd></div>
+   <div><dt>Technical</dt><dd>Excel (financial modeling, pivot tables, VLOOKUP), PowerPoint, SQL, Python, Tableau, JIRA, Lucidchart, Canva, Claude, ChatGPT</dd></div>
+   <div><dt>Operations &amp; partnerships</dt><dd>Event planning, vendor and stakeholder coordination, revenue and expense tracking, guest services, pitch decks, market research, financial analysis</dd></div>
+   <div class="wide"><dt>Coursework</dt><dd>Business Analytics, Quantitative Analysis, Systems Analysis &amp; Design, Database Management, Project Management</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="work" id="work">
+ <header><h2 class="big">Where I’ve worked</h2><p>Six roles, newest first.</p></header>
+ <ol class="cards">
+  <li class="card" style="--c:#C17A52"><h3>Skirball Center for the Performing Arts</h3><span class="role">Box Office Cashier, NYU</span><time>Oct 2026 to now</time><p>Handle 100+ guest questions a day during live events, and track recurring issues to suggest fixes to the guest experience.</p></li>
+  <li class="card" style="--c:#7F8AA5"><h3>PAWS</h3><span class="role">Peer Ambassador for Wellness and Support, Penn State Harrisburg</span><time>Dec 2025 to Aug 2026</time><p>Planned wellness programs with 3 campus offices, and analyzed survey data from 200+ students in SQL to find engagement gaps.</p></li>
+  <li class="card" style="--c:#A85F78"><h3>Ingredientz.co</h3><span class="role">Investor Relations Intern, New Delhi</span><time>May to Aug 2025</time><p>Screened 500+ angel investors and micro-VCs, analyzed two quarters of revenue data in SQL and Excel, and built 15+ pitch decks.</p></li>
+  <li class="card" style="--c:#5B4660"><h3>Global Engagement Office</h3><span class="role">Global Community Leader, Penn State Harrisburg</span><time>Mar 2025 to Aug 2026</time><p>Ran 20+ cultural events for 300+ students, improved coordination by 20% by automating communications with AI agents, and handled 100+ front-desk queries a day.</p></li>
+  <li class="card" style="--c:#5E7F7B"><h3>Kulkarni Theatre</h3><span class="role">Assistant to the Arts Manager, Penn State Harrisburg</span><time>Jan 2025 to Aug 2026</time><p>Improved team efficiency by 30% with Excel trackers and AI agents for scheduling, and turned a root-cause fix for scheduling conflicts into a repeatable workflow.</p></li>
+  <li class="card" style="--c:#D2A45E"><h3>ShahTC</h3><span class="role">Marketing Intern, New Delhi</span><time>May to Jun 2023</time><p>Tracked campaign KPIs and helped write data-driven marketing content that improved reach by 20%+.</p></li>
+ </ol>
+</section>
+
+<section class="projects" id="projects">
+ <header><h2 class="big">Projects</h2><p>Four projects, newest first. Open one to see the details.</p></header>
+ <ol class="plist">
+  <li class="pcard">
+   <button type="button" class="ptoggle" aria-expanded="false" aria-controls="pd1">
+    <span class="pmeta"><time>Nov 2026</time><span class="where">NYU PMC × PERI × Base44 Buildathon</span></span>
+    <h3>Revenue Leakage Audit App</h3>
+    <span class="fig"><b>~$104K</b><span>in lost revenue tracked across 843 billing and payment errors</span></span>
+    <span class="more"><span class="label-closed">See details</span><span class="label-open">Close</span><i aria-hidden="true"></i></span>
+   </button>
+   <div class="pdetail" id="pd1" hidden><p>Linked five disconnected data sources to find billing and payment errors, then ranked them by dollars at risk so the finance lead could fix the biggest first. Added month-over-month tracking (new, open, fixed) and an auto-written weekly recap for the business owner.</p><ul class="tags" aria-label="Tools"><li>Base44</li><li>Data integration</li></ul></div>
+  </li>
+  <li class="pcard">
+   <button type="button" class="ptoggle" aria-expanded="false" aria-controls="pd2">
+    <span class="pmeta"><time>Oct 2026</time><span class="where">IBM Z Datathon 2026, 24-hour hackathon</span></span>
+    <h3>GENOME</h3>
+    <span class="fig"><b>24 hrs</b><span>to build it, with a team of six</span></span>
+    <span class="more"><span class="label-closed">See details</span><span class="label-open">Close</span><i aria-hidden="true"></i></span>
+   </button>
+   <div class="pdetail" id="pd2" hidden><p>A web app that screens a genome for 24 single-gene diseases. Python genome analysis on IBM LinuxONE, paired with IBM Granite AI to match symptoms to likely conditions, plus a 3D body and DNA viewer and a plain-language report for non-experts.</p><ul class="tags" aria-label="Tools"><li>Python</li><li>IBM LinuxONE</li><li>IBM Granite</li></ul></div>
+  </li>
+  <li class="pcard">
+   <button type="button" class="ptoggle" aria-expanded="false" aria-controls="pd3">
+    <span class="pmeta"><time>Fall 2026</time><span class="where">Research and solution design</span></span>
+    <h3>Student Appointment Scheduling System</h3>
+    <span class="fig"><b>10</b><span>office staff interviewed to find the pain points</span></span>
+    <span class="more"><span class="label-closed">See details</span><span class="label-open">Close</span><i aria-hidden="true"></i></span>
+   </button>
+   <div class="pdetail" id="pd3" hidden><p>Diagnosed booking pain points and turned them into business and user requirements. Mapped the workflow in Lucidchart, wrote JIRA user stories, and built a SQL and Tableau dashboard of usage trends.</p><ul class="tags" aria-label="Tools"><li>SQL</li><li>Tableau</li><li>Lucidchart</li><li>JIRA</li></ul></div>
+  </li>
+  <li class="pcard">
+   <button type="button" class="ptoggle" aria-expanded="false" aria-controls="pd4">
+    <span class="pmeta"><time>Summer 2026</time><span class="where">Market sizing and revenue model analysis</span></span>
+    <h3>US Fashion Rental Market</h3>
+    <span class="fig"><b>~$1B</b><span>US fashion rental market, sized bottom-up</span></span>
+    <span class="more"><span class="label-closed">See details</span><span class="label-open">Close</span><i aria-hidden="true"></i></span>
+   </button>
+   <div class="pdetail" id="pd4" hidden><p>Assessed Rent the Runway’s subscription revenue model (revenue per subscriber, churn) using two years of SEC filings, then built a bottom-up Excel model of the market and a six-slide recommendations deck.</p><ul class="tags" aria-label="Tools"><li>Excel</li><li>Financial modeling</li><li>SEC filings</li></ul></div>
+  </li>
+ </ol>
+</section>
+
+<section class="outside" id="interests">
+ <header><h2 class="big">Outside class</h2><p>Three things I keep coming back to.</p></header>
+
+ <div class="hobby" id="trends">
+  <div><h3>Fashion and beauty trends</h3>
+  <p>I follow fashion and beauty trends closely, and I’m curious how they get predicted: what’s in for a particular season, and why. It’s the same question as analytics, really: what does the data say people will want next?</p></div>
+  <ul class="season">
+   <li><div class="viz"><svg viewBox="0 0 240 180" role="img" aria-label="A fan of fabric swatches running from pale lilac to deep purple"><rect width="240" height="180" fill="#F2ECF5"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#E6DAF0" transform="rotate(-37 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#C9B3E0" transform="rotate(-22 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#A487C9" transform="rotate(-7 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#7E5FA8" transform="rotate(8 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#5B3F85" transform="rotate(23 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#3E2A5E" transform="rotate(38 120 150)"/><circle cx="120" cy="150" r="5" fill="#F2ECF5" stroke="#3E2A5E" stroke-width="2"/></svg></div><p><b>The rise of purple</b>From pale lilac to deep plum, purple keeps showing up across runways, stores and beauty.</p></li>
+   <li><div class="viz"><svg viewBox="0 0 240 180" role="img" aria-label="Three pairs of shorts, each shorter than the last, under a line labelled economy that rises"><rect width="240" height="180" fill="#E4ECE9"/><polyline points="20,84 60,76 100,70 140,54 180,46 218,28" fill="none" stroke="#95465F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="218" cy="28" r="4.5" fill="#95465F"/><text x="20" y="26" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#3B2938">economy</text><text x="20" y="40" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#95465F">doing well ↑</text><path d="M26 104 h50 l3 58 h-22 l-3 -31 l-3 31 h-22 z" fill="#5E7F7B"/><rect x="26" y="104" width="50" height="7" fill="#3B2938" opacity=".18"/><path d="M95 104 h50 l3 42 h-22 l-3 -23 l-3 23 h-22 z" fill="#7F8AA5"/><rect x="95" y="104" width="50" height="7" fill="#3B2938" opacity=".18"/><path d="M164 104 h50 l3 26 h-22 l-3 -14 l-3 14 h-22 z" fill="#D8AC68"/><rect x="164" y="104" width="50" height="7" fill="#3B2938" opacity=".18"/></svg></div><p><b>Short shorts, strong economy</b>A newer take on the old hemline theory: the idea that men’s shorts get shorter when the economy is doing well.</p></li>
+   <li><div class="viz"><svg viewBox="0 0 240 180" role="img" aria-label="A heavy coat drawn faintly next to a light top on a clothes rail under a hot sun"><rect width="240" height="180" fill="#F5EBDD"/><circle cx="196" cy="40" r="18" fill="#D8AC68"/><g stroke="#D8AC68" stroke-width="3" stroke-linecap="round"><path d="M196 10v-4M196 74v-4M166 40h-4M230 40h-4M175 19l-3-3M220 64l-3-3M175 61l-3 3M220 16l-3 3"/></g><line x1="16" y1="58" x2="160" y2="58" stroke="#3B2938" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#3B2938" stroke-width="2"><path d="M58 58v8M120 58v8"/></g><path d="M58 66 L34 80 L28 166 L88 166 L82 80 Z" fill="none" stroke="#3B2938" stroke-width="2" stroke-dasharray="5 4" opacity=".4"/><path d="M106 76 Q120 88 134 76 L139 80 L141 146 L99 146 L101 80 Z" fill="#A85F78"/><path d="M106 76 L120 66 L134 76" fill="none" stroke="#3B2938" stroke-width="2"/><path d="M94 112h8m-4-4 4 4-4 4" fill="none" stroke="#3B2938" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><g fill="none" stroke="#D8AC68" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M160 120q8-6 16 0t16 0t16 0"/><path d="M160 138q8-6 16 0t16 0t16 0"/><path d="M160 156q8-6 16 0t16 0t16 0"/></g></svg></div><p><b>Climate and what we wear</b>Warmer, less predictable seasons are changing what gets designed and bought: lighter layers and fewer heavy coats.</p></li>
+   <li><div class="viz"><svg viewBox="0 0 240 180" role="img" aria-label="A lipstick next to two lines: economy falling while lipstick rises"><rect width="240" height="180" fill="#F3E4E9"/><polyline points="74,44 110,56 146,72 182,92 218,112" fill="none" stroke="#3B2938" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" opacity=".7"/><polyline points="74,126 110,112 146,92 182,72 218,48" fill="none" stroke="#95465F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="218" cy="48" r="4.5" fill="#95465F"/><text x="160" y="34" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#95465F">lipstick ↑</text><text x="150" y="132" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#3B2938">economy ↓</text><rect x="28" y="128" width="26" height="40" rx="3" fill="#3B2938"/><rect x="31" y="112" width="20" height="16" fill="#D8AC68"/><path d="M34 112 V88 L48 78 V112 Z" fill="#A85F78"/></svg></div><p><b>The lipstick effect</b>When money is tight, people tend to skip big purchases but still buy small treats, like a new lip product.</p></li>
+  </ul>
+ </div>
+
+ <div class="hobby reading" id="reading">
+  <div class="copy"><h3>My bookshelf</h3>
+  <p>I like to read. These are the ten books I’ve read so far.</p>
+  <p class="hint">Pick a book off the shelf to see its cover and blurb.</p></div>
+  <div class="shelfwrap">
+   <div class="shelf" role="group" aria-label="Books I’ve read">
+    <button type="button" class="spine" style="--c:#A85F78;--w:3.1rem;--h:17rem" aria-pressed="true" aria-label="The Spanish Love Deception by Elena Armas" data-title="The Spanish Love Deception" data-author="Elena Armas" data-cover="img/book-spanish-love-deception.jpg" data-blurb="Catalina needs a date for her sister’s wedding in Spain, and fast. The only person who offers is Aaron Blackford, the colleague she can’t stand. A fake-dating romance about letting someone see the real you.">The Spanish Love Deception</button>
+    <button type="button" class="spine" style="--c:#646E8C;--w:2.8rem;--h:15.5rem" aria-pressed="false" aria-label="Better Than the Movies by Lynn Painter" data-title="Better Than the Movies" data-author="Lynn Painter" data-cover="img/book-better-than-the-movies.jpg" data-blurb="Hopeless romantic Liz wants a movie-worthy love story with her childhood crush. To get it, she teams up with Wes, the annoying boy next door, and the plan doesn’t go the way she expected.">Better Than the Movies</button>
+    <button type="button" class="spine" style="--c:#57766F;--w:2.9rem;--h:16rem" aria-pressed="false" aria-label="Nothing Like the Movies by Lynn Painter" data-title="Nothing Like the Movies" data-author="Lynn Painter" data-cover="img/book-nothing-like-the-movies.jpg" data-blurb="The sequel to Better Than the Movies, told by Wes. He broke Liz’s heart, and now that they’re at college together he’s determined to win her back with big rom-com gestures. Liz isn’t buying it.">Nothing Like the Movies</button>
+    <button type="button" class="spine" style="--c:#D8AC68;--w:3.3rem;--h:14.5rem;--ink:#3B2938" aria-pressed="false" aria-label="The Love Hypothesis by Ali Hazelwood" data-title="The Love Hypothesis" data-author="Ali Hazelwood" data-cover="img/book-love-hypothesis.jpg" data-blurb="To convince her best friend she’s moved on, PhD student Olive kisses the first man she sees: Adam Carlsen, the department’s most intimidating professor. Then he agrees to fake-date her.">The Love Hypothesis</button>
+    <button type="button" class="spine" style="--c:#EBD3D9;--w:3.6rem;--h:13.5rem;--ink:#3B2938" aria-pressed="false" aria-label="101 Essays That Will Change the Way You Think by Brianna Wiest" data-title="101 Essays That Will Change the Way You Think" data-author="Brianna Wiest" data-cover="img/book-101-essays.jpg" data-blurb="Short essays on self-awareness, habits and emotional intelligence: noticing the patterns in how you think, and choosing to change them.">101 Essays</button>
+    <button type="button" class="spine" style="--c:#5B4660;--w:2.7rem;--h:15rem" aria-pressed="false" aria-label="Beach Read by Emily Henry" data-title="Beach Read" data-author="Emily Henry" data-cover="img/book-beach-read.jpg" data-blurb="A romance writer who has stopped believing in love and a literary novelist with writer’s block end up neighbours for the summer, and bet each other they can write in the other’s genre.">Beach Read</button>
+    <button type="button" class="spine" style="--c:#95465F;--w:3rem;--h:16.5rem" aria-pressed="false" aria-label="Book Lovers by Emily Henry" data-title="Book Lovers" data-author="Emily Henry" data-cover="img/book-book-lovers.jpg" data-blurb="Literary agent Nora is everyone’s idea of the big-city villain in a romance novel. On a trip to a small town with her sister, she keeps running into Charlie, a brooding editor from back home.">Book Lovers</button>
+    <button type="button" class="spine" style="--c:#E8CB98;--w:3.2rem;--h:17.5rem;--ink:#3B2938" aria-pressed="false" aria-label="People We Meet on Vacation by Emily Henry" data-title="People We Meet on Vacation" data-author="Emily Henry" data-cover="img/book-people-we-meet-on-vacation.jpg" data-blurb="Poppy and Alex are best friends who took one summer trip together every year, until something went wrong two years ago. Poppy plans one more vacation to fix it.">People We Meet on Vacation</button>
+    <button type="button" class="spine" style="--c:#33544F;--w:2.8rem;--h:14rem" aria-pressed="false" aria-label="Fake Skating by Lynn Painter" data-title="Fake Skating" data-author="Lynn Painter" data-cover="img/book-fake-skating.jpg" data-blurb="Dani moves back to Minnesota for senior year and finds her childhood best friend Alec has become the town’s hockey star. When they’re forced to pretend to date, old feelings and family secrets come back up.">Fake Skating</button>
+    <button type="button" class="spine lean" style="--c:#C98A9C;--w:3.4rem;--h:16rem;--ink:#3B2938" aria-pressed="false" aria-label="Everything I Know About Love by Dolly Alderton" data-title="Everything I Know About Love" data-author="Dolly Alderton" data-cover="img/book-everything-i-know-about-love.jpg" data-blurb="Dolly Alderton’s memoir of growing up in London: bad dates, big nights out, and the friendships that turn out to be the real love story.">Everything I Know About Love</button>
+   </div>
+   <div class="bookview" aria-live="polite">
+    <div class="cover"><img src="img/book-spanish-love-deception.jpg" alt="Cover of The Spanish Love Deception" loading="lazy"><b class="bt"></b><small class="ba"></small></div>
+    <div class="backcover"><span>On the back</span><p class="bb"></p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="hobby music" id="music">
+  <div><h3>On the record player</h3>
+  <p>I like listening to music on vinyl. These are the songs I keep putting on at the moment.</p>
+  <p class="hint">Choose a song to play a 30-second preview.</p></div>
+  <div class="player">
+   <div class="deck">
+    <div class="platter"><div class="record"><div class="label"></div></div></div>
+    <svg class="arm" viewBox="0 0 100 220" aria-hidden="true"><circle cx="78" cy="20" r="13" stroke-width="7"/><path d="M78 20 70 170 52 196" stroke-width="5"/><path d="M45 190l14 12" stroke-width="12"/></svg>
+   </div>
+   <div>
+    <div class="sleeves">
+     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/bb/5b/42bb5b21-2550-6205-bf3c-334b0e7d6199/mzaf_17462928687872215879.plus.aac.p.m4a" aria-pressed="false" data-art="img/song-man-i-need.jpg" data-artist="Olivia Dean"><img src="img/song-man-i-need.jpg" alt="" loading="lazy"><span><b>Man I Need</b>Olivia Dean</span><em>Play</em></button>
+     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/99/e6/4999e60f-e2c7-b9f9-f1b7-aad74b787f21/mzaf_12717219127350994233.plus.aac.p.m4a" aria-pressed="false" data-art="img/song-nice-to-each-other.jpg" data-artist="Olivia Dean"><img src="img/song-nice-to-each-other.jpg" alt="" loading="lazy"><span><b>Nice To Each Other</b>Olivia Dean</span><em>Play</em></button>
+     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/3e/67/d53e6714-03cb-7365-9351-c280e8abac35/mzaf_10316874145459051650.plus.aac.p.m4a" aria-pressed="false" data-art="img/song-false-god.jpg" data-artist="Taylor Swift"><img src="img/song-false-god.jpg" alt="" loading="lazy"><span><b>False God</b>Taylor Swift</span><em>Play</em></button>
+     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/19/98/af1998ee-ed0e-4655-ec27-610c78dcb4fc/mzaf_18150537039377466708.plus.aac.p.m4a" aria-pressed="false" data-art="img/song-aint-in-la.jpg" data-artist="ADÉLA"><img src="img/song-aint-in-la.jpg" alt="" loading="lazy"><span><b>Ain’t In LA</b>ADÉLA</span><em>Play</em></button>
+     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/97/06/d4970622-b87b-9af3-b375-21af92396852/mzaf_1443470814230920096.plus.aac.p.m4a" aria-pressed="false" data-art="img/song-earrings.jpg" data-artist="Malcolm Todd"><img src="img/song-earrings.jpg" alt="" loading="lazy"><span><b>Earrings</b>Malcolm Todd</span><em>Play</em></button>
+     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f2/4a/6f/f24a6f6b-a979-f764-8637-285a168e6fe7/mzaf_14662801862387515821.plus.aac.p.m4a" aria-pressed="false" data-art="img/song-barbaad.jpg" data-artist="The Rish &amp; Jubin Nautiyal"><img src="img/song-barbaad.jpg" alt="" loading="lazy"><span><b>Barbaad</b>The Rish &amp; Jubin Nautiyal</span><em>Play</em></button>
+     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/b0/33/43b0337b-7b7b-ac22-f480-efd488b1b729/mzaf_15425196939955671164.plus.aac.p.m4a" aria-pressed="false" data-art="img/song-safarnama.jpg" data-artist="Lucky Ali"><img src="img/song-safarnama.jpg" alt="" loading="lazy"><span><b>Safarnama</b>Lucky Ali</span><em>Play</em></button>
+    </div>
+    <p class="now" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="end" id="contact">
+ <div>
+  <h2>Let’s talk.</h2>
+  <p>Hiring for an analytics role, working on something with data, or just want to say hi? I’d like to hear from you.</p>
+  <div class="links"><a href="mailto:ps6025@nyu.edu">ps6025@nyu.edu</a><a href="https://www.linkedin.com/in/parkhi-shah" rel="noopener">LinkedIn</a><a href="Parkhi-Shah-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></div>
+ </div>
+ <div class="mail">
+  <div class="back"></div>
+  <div class="letter" id="letter" inert>
+   <h3>Hi Parkhi,</h3>
+   <p class="addr">ps6025@nyu.edu</p>
+   <div class="btns"><button type="button" class="copy">Copy address</button><a href="mailto:ps6025@nyu.edu">Send an email</a><a class="li" href="https://www.linkedin.com/in/parkhi-shah" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="pocket"></div>
+  <div class="flap"></div>
+  <div class="to"><b>To: Parkhi Shah</b>New York City</div>
+  <div class="stamp" aria-hidden="true">P</div>
+  <button type="button" class="opener" aria-expanded="false" aria-controls="letter"><span>Open the envelope</span></button>
+ </div>
+</section>
+</main>
+<nav class="rail" aria-label="Sections">
+ <svg class="curl" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 46V30c0-8-14-6-14-15C6 6 18 2 24 8s0 14-8 11-6-12 4-14c9-2 15 6 12 13"/></svg>
+ <div class="track"><i class="fill"></i></div>
+ <ol>
+  <li><a href="#experience"><span>Experience</span></a></li>
+  <li><a href="#about"><span>About</span></a></li>
+  <li><a href="#work"><span>Work</span></a></li>
+  <li><a href="#projects"><span>Projects</span></a></li>
+  <li><a href="#trends"><span>Trends</span></a></li>
+  <li><a href="#reading"><span>Reading</span></a></li>
+  <li><a href="#music"><span>Music</span></a></li>
+  <li><a href="#contact"><span>Contact</span></a></li>
+ </ol>
+</nav>
+<style>@media (prefers-reduced-motion:reduce){.polaroid{transition:none}.deck.playing .record{animation:none}.arm,.spine,.sleeve{transition:none!important}.mail,.letter,.flap{transition:none!important}}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script type="module" src="thread.js?v=12"></script>
+</body>
+</html>
