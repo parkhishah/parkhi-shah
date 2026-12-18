@@ -24,8 +24,8 @@ function measure() {
   box = svg.getBoundingClientRect();
   svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
   const phone = box.width < 760;
-  knot = phone ? { x: box.width * .52, y: box.height * .42, w: box.width * .4, h: box.height * .17 }
-               : { x: box.width * .67, y: box.height * .45, w: box.width * .23, h: box.height * .29 };
+  knot = phone ? { x: box.width * .55, y: box.height * .27, w: box.width * .36, h: box.height * .1 }
+               : { x: box.width * .7, y: box.height * .36, w: box.width * .2, h: box.height * .21 };
   rows = ribs.map(r => {
     const b = r.getBoundingClientRect();
     return { x0: b.left - box.left, x1: b.right - box.left, y: b.top - box.top + b.height / 2 };
@@ -101,7 +101,7 @@ mail.querySelector('.copy').addEventListener('click', async e => {
 // Side thread: picks up where the tangle leaves off and marks the current section.
 const rail = document.querySelector('.rail');
 const items = [...rail.querySelectorAll('li')];
-const targets = ['experience', 'about', 'work', 'projects', 'trends', 'reading', 'music', 'contact'].map(id => document.getElementById(id));
+const targets = ['experience', 'work', 'projects', 'interests', 'contact'].map(id => document.getElementById(id));
 items.forEach((li, k) => li.style.setProperty('--k', k));
 rail.style.setProperty('--n', items.length);
 let stops = [];
@@ -121,7 +121,7 @@ function railUpdate() {
   rail.classList.toggle('show', i >= 0);
   const f = i < 0 ? 0 : i === n - 1 ? 1 : gsap.utils.clamp(0, 1, (y - stops[i]) / (stops[i + 1] - stops[i]));
   rail.style.setProperty('--f', i < 0 ? 0 : (i + f) / (n - 1));
-  rail.classList.toggle('dark', i === n - 1);
+  rail.classList.toggle('dark', i >= n - 2);
   if (i !== current) {
     current = i;
     items.forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); });
@@ -142,11 +142,56 @@ addEventListener('resize', () => { railMeasure(); railUpdate(); });
 document.fonts.ready.then(() => { railMeasure(); railUpdate(); });
 if (lenis) lenis.on('scroll', railUpdate); else addEventListener('scroll', railUpdate, { passive: true });
 
-// Bookshelf: pick a spine to see its cover and back-cover blurb.
-const spines = [...document.querySelectorAll('.spine')];
-const view = document.querySelector('.bookview');
-function showBook(b, animate) {
-  spines.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+// Dorm room: the bookshelf, the iPod and the trend board each zoom in to a closer view.
+const room = document.getElementById('room');
+const stage = room.querySelector('.stage');
+const zoom = document.querySelector('.zoom');
+const panels = [...zoom.querySelectorAll('.zp')];
+const behind = [...document.querySelectorAll('main, .rail')];
+let lastFocus = null, closeTimer;
+function openView(name, from) {
+  clearTimeout(closeTimer);
+  const r = from.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  stage.style.setProperty('--ox', `${(r.left + r.width / 2 - s.left) / s.width * 100}%`);
+  stage.style.setProperty('--oy', `${(r.top + r.height / 2 - s.top) / s.height * 100}%`);
+  stage.style.setProperty('--tx', `${s.left + s.width / 2 - (r.left + r.width / 2)}px`);
+  stage.style.setProperty('--ty', `${s.top + s.height / 2 - (r.top + r.height / 2)}px`);
+  lastFocus = from;
+  room.classList.add('zoomed');
+  if (name === 'ipod') room.classList.add('seen');
+  panels.forEach(p => { p.hidden = p.dataset.panel !== name; });
+  zoom.setAttribute('aria-labelledby', `zh-${name}`);
+  zoom.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => zoom.classList.add('in')));
+  behind.forEach(el => { el.inert = true; });
+  if (lenis) lenis.stop(); else document.documentElement.style.overflow = 'hidden';
+  const panel = panels.find(p => p.dataset.panel === name);
+  setTimeout(() => (panel.querySelector('.song.sel, .b-next') || zoom.querySelector('.zclose')).focus({ preventScroll: true }), reduce ? 0 : 350);
+}
+function closeView() {
+  if (zoom.hidden) return;
+  zoom.classList.remove('in');
+  room.classList.remove('zoomed');
+  behind.forEach(el => { el.inert = false; });
+  if (lenis) lenis.start(); else document.documentElement.style.overflow = '';
+  stopSong();
+  closeTimer = setTimeout(() => { zoom.hidden = true; }, reduce ? 0 : 450);
+  if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+zoom.querySelector('.scrim').addEventListener('click', closeView);
+zoom.querySelector('.zclose').addEventListener('click', closeView);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeView(); });
+// On a phone the scene is wider than the screen: start on the shelf.
+const roomwrap = room.parentElement;
+room.querySelectorAll('.hs').forEach(b => b.addEventListener('click', () => openView(b.dataset.open, b)));
+
+// Books: a spine opens that book; arrows flip through the shelf.
+const spines = [...room.querySelectorAll('.spine')];
+const view = zoom.querySelector('.bookview');
+let bookAt = 0;
+function showBook(k, animate) {
+  bookAt = (k + spines.length) % spines.length;
+  const b = spines[bookAt];
   const cover = view.querySelector('.cover');
   cover.style.setProperty('--c', b.style.getPropertyValue('--c'));
   cover.style.setProperty('--ink', b.style.getPropertyValue('--ink') || '#fff');
@@ -155,42 +200,68 @@ function showBook(b, animate) {
   img.onerror = () => img.classList.add('fail');
   img.src = b.dataset.cover || '';
   img.alt = `Cover of ${b.dataset.title}`;
-  view.querySelector('.bt').textContent = b.dataset.title;
-  view.querySelector('.ba').textContent = b.dataset.author;
+  view.querySelector('.bt').textContent = view.querySelector('.bt2').textContent = b.dataset.title;
+  view.querySelector('.ba').textContent = view.querySelector('.ba2').textContent = b.dataset.author;
   view.querySelector('.bb').textContent = b.dataset.blurb;
+  zoom.querySelector('.bcount').textContent = `${bookAt + 1} of ${spines.length}`;
   if (animate && !reduce) {
-    gsap.fromTo(cover, { rotateY: -70, transformOrigin: 'left center', opacity: 0 }, { rotateY: 0, opacity: 1, duration: .7, ease: 'expo.out' });
-    gsap.fromTo('.backcover', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .6, delay: .12, ease: 'expo.out' });
+    gsap.fromTo(cover, { rotateY: -60, transformOrigin: 'left center', opacity: 0 }, { rotateY: 0, opacity: 1, duration: .7, ease: 'expo.out' });
+    gsap.fromTo('.backcover', { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: .6, delay: .1, ease: 'expo.out' });
   }
 }
-spines.forEach(b => b.addEventListener('click', () => showBook(b, true)));
-showBook(spines[0], false);
+spines.forEach((b, k) => b.addEventListener('click', () => { showBook(k, false); openView('books', room.querySelector('.books')); }));
+zoom.querySelector('.b-prev').addEventListener('click', () => showBook(bookAt - 1, true));
+zoom.querySelector('.b-next').addEventListener('click', () => showBook(bookAt + 1, true));
+showBook(0, false);
 
-// Record player: choose a sleeve to play its 30-second preview; choose it again to stop.
-const deck = document.querySelector('.deck');
-const sleeves = [...document.querySelectorAll('.sleeve')];
-const now = document.querySelector('.now');
+// iPod: pick a song for its 30-second preview. The wheel skips, plays and pauses.
+const songs = [...zoom.querySelectorAll('.song')];
+const npText = zoom.querySelector('.np-text');
+const npBar = zoom.querySelector('.np-bar');
+const barState = zoom.querySelector('.bar-state');
 const audio = new Audio();
 audio.preload = 'none';
-let playing = null;
-function setUI(sl) {
-  playing = sl;
-  sleeves.forEach(x => { x.setAttribute('aria-pressed', String(x === sl)); x.querySelector('em').textContent = x === sl ? 'Stop' : 'Play'; });
-  deck.classList.toggle('playing', !!sl);
-  if (sl) {
-    deck.querySelector('.label').style.setProperty('--art', `url("${sl.dataset.art}")`);
-    now.textContent = `Now playing: ${sl.querySelector('b').textContent} by ${sl.dataset.artist}`;
-  } else now.textContent = '';
+let sel = 0, playingAt = -1;
+function title(k) { return `${songs[k].querySelector('b').textContent} by ${songs[k].dataset.artist}`; }
+function paint() {
+  songs.forEach((s, k) => { s.classList.toggle('sel', k === sel); s.classList.toggle('playing', k === playingAt); s.setAttribute('aria-pressed', String(k === playingAt)); });
+  songs[sel].scrollIntoView({ block: 'nearest' });
+  barState.textContent = playingAt >= 0 ? 'Now playing' : 'Now listening';
 }
-sleeves.forEach(sl => sl.addEventListener('click', async () => {
-  if (playing === sl) { audio.pause(); setUI(null); return; }
-  setUI(sl);
-  audio.src = sl.dataset.preview;
+function select(k, focus) {
+  sel = (k + songs.length) % songs.length;
+  paint();
+  if (focus) songs[sel].focus({ preventScroll: true });
+}
+async function playSong(k) {
+  select(k);
+  playingAt = sel; paint();
+  npText.textContent = title(sel);
+  audio.src = songs[sel].dataset.preview;
   audio.volume = 0.85;
   try { await audio.play(); }
-  catch { if (playing === sl) { setUI(null); now.textContent = 'That preview couldn’t load. Please try again.'; } }
-}));
-audio.addEventListener('ended', () => setUI(null));
+  catch { if (playingAt === k) { playingAt = -1; paint(); npText.textContent = 'That preview couldn’t load. Try again?'; } }
+}
+function stopSong() { audio.pause(); playingAt = -1; paint(); }
+function toggle() { if (playingAt === sel && !audio.paused) { audio.pause(); playingAt = -1; paint(); npText.textContent = `Paused: ${title(sel)}`; } else playSong(sel); }
+function skip(d) { if (playingAt >= 0) playSong(sel + d); else select(sel + d, true); }
+songs.forEach((s, k) => s.addEventListener('click', () => (k === playingAt && !audio.paused ? toggle() : playSong(k))));
+zoom.querySelector('.w-prev').addEventListener('click', () => skip(-1));
+zoom.querySelector('.w-next').addEventListener('click', () => skip(1));
+zoom.querySelector('.w-play').addEventListener('click', toggle);
+zoom.querySelector('.w-hub').addEventListener('click', toggle);
+zoom.querySelector('.w-menu').addEventListener('click', closeView);
+zoom.querySelector('.songs').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); select(sel + (e.key === 'ArrowDown' ? 1 : -1), true); }
+});
+let wheelAcc = 0;
+zoom.querySelector('.wheel').addEventListener('wheel', e => {
+  e.preventDefault(); wheelAcc += e.deltaY;
+  if (Math.abs(wheelAcc) > 40) { select(sel + Math.sign(wheelAcc)); wheelAcc = 0; }
+}, { passive: false });
+audio.addEventListener('timeupdate', () => npBar.style.setProperty('--t', `${audio.duration ? audio.currentTime / audio.duration * 100 : 0}%`));
+audio.addEventListener('ended', () => { playingAt = -1; paint(); npText.textContent = 'Pick another song'; npBar.style.setProperty('--t', '0%'); });
+paint();
 
 // Projects: small cards; the one you open grows to full width and shows its details.
 gsap.registerPlugin(Flip);

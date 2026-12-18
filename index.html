@@ -9,16 +9,19 @@
 <title>Parkhi Shah · Information Systems Management at NYU</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Funnel+Display:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap">
 <style>
+/* Biski is a paid font (JipaType). Add the licensed web files to /fonts to switch it on for every visitor; until then the page falls back to Figtree. */
+@font-face{font-family:"Biski";src:local("Biski"),local("Biski Regular"),url("fonts/Biski-Regular.woff2") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Biski";src:local("Biski Bold"),url("fonts/Biski-Bold.woff2") format("woff2");font-weight:600 700;font-display:swap}
 :root{--rose:#95465F;--blush:#EEDFE3;--plum:#3B2938;--mist:#F7F3F4;--honey:#D8AC68;--sage:#5E7F7B;--sage-tint:#DCE6E3;
---display:"Funnel Display",sans-serif;--body:"Figtree",sans-serif;--gutter:clamp(1.25rem,5vw,5rem);--pad:clamp(5rem,10vw,9rem)}
+--display:"Playfair Display",Georgia,serif;--body:"Biski","Figtree",sans-serif;--gutter:clamp(1.25rem,5vw,5rem);--pad:clamp(5rem,10vw,9rem)}
 *{box-sizing:border-box;margin:0}
 html{scrollbar-color:var(--rose) var(--mist);overflow-x:clip}
 body{font:400 1.125rem/1.6 var(--body);color:var(--plum);background:var(--mist);overflow-x:clip;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--honey);color:var(--plum)}
 :focus-visible{outline:3px solid var(--rose);outline-offset:4px}
-h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
 p{max-width:58ch;text-wrap:pretty}
 dd,li{text-wrap:pretty}
 html:not(.anim) .cue{visibility:hidden}
@@ -31,8 +34,8 @@ html:not(.anim) .cue{visibility:hidden}
 .hero{min-height:100vh;min-height:100svh;padding:clamp(1.5rem,3vw,2.5rem) var(--gutter) clamp(1.5rem,4vh,2.5rem);display:flex;flex-direction:column;justify-content:space-between}
 .facts{display:flex;justify-content:space-between;gap:.2rem 2rem;font-size:clamp(1.15rem,1.7vw,1.5rem);font-weight:500;line-height:1.35}
 .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;font-weight:500}
-.name{font-size:clamp(4.2rem,13vw,13.5rem);line-height:.88;letter-spacing:-.045em;color:var(--rose);position:relative;z-index:2}
-.name span{display:block}
+.name{font-size:clamp(4.2rem,12.5vw,13rem);line-height:.9;letter-spacing:-.03em;color:var(--rose);position:relative;z-index:2}
+.name span{display:block}.name em{font-weight:400}
 .threads{position:absolute;top:0;left:0;width:100%;height:100vh;height:100svh;pointer-events:none;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .anim .open{height:270vh;height:270svh}
 .anim .frame{position:sticky;top:0;height:100vh;height:100svh}
@@ -60,16 +63,19 @@ html:not(.anim) .cue{visibility:hidden}
 .axis span{position:absolute;top:.4rem;padding-left:.5rem;font-weight:600;font-variant-numeric:tabular-nums;border-left:1.5px solid var(--plum);line-height:1.2;margin-top:-.4rem;padding-top:.4rem}
 figcaption{font-size:1rem}
 
-/* ---------- Hello ---------- */
-.hello{padding:var(--pad) clamp(1.25rem,9vw,11rem);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(2rem,7vw,7rem);align-items:center}
-.polaroid{background:#FFFDFB;padding:clamp(.8rem,1.4vw,1.1rem) clamp(.8rem,1.4vw,1.1rem) 0;border-radius:3px;box-shadow:0 1px 2px rgba(59,41,56,.12),0 22px 40px -18px rgba(59,41,56,.45);rotate:-3deg;transition:rotate .5s cubic-bezier(.16,1,.3,1),translate .5s cubic-bezier(.16,1,.3,1);max-width:26rem;justify-self:center;width:100%}
+/* ---------- Intro (inside the opening) ---------- */
+.intro{display:flex;align-items:flex-end;gap:clamp(1rem,2vw,1.75rem);max-width:30rem;padding-bottom:.6rem}
+.polaroid{flex:none;width:clamp(6.5rem,10vw,9.5rem);background:#FFFDFB;padding:.45rem .45rem 0;border-radius:3px;box-shadow:0 1px 2px rgba(59,41,56,.12),0 18px 30px -16px rgba(59,41,56,.45);rotate:-4deg;transition:rotate .5s cubic-bezier(.16,1,.3,1),translate .5s cubic-bezier(.16,1,.3,1)}
 .polaroid:hover{rotate:-1deg;translate:0 -4px}
-.hello .portrait{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;background:#111}
-.polaroid figcaption{font:500 clamp(1.1rem,1.6vw,1.35rem)/1 var(--display);color:var(--plum);text-align:center;padding:clamp(1.1rem,2vw,1.6rem) 0 clamp(1.4rem,2.4vw,2rem)}
-.hello h2{font-size:clamp(2.4rem,4.4vw,4.6rem);margin-bottom:1.5rem;color:var(--rose)}
-
-.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2rem;border-top:1.5px solid color-mix(in srgb,var(--plum) 25%,transparent);padding-top:1.6rem;margin-top:2.25rem}
+.polaroid .portrait{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;background:#111}
+.polaroid figcaption{font:italic 500 clamp(.8rem,1vw,.95rem)/1 var(--display);text-align:center;padding:.55rem 0 .7rem}
+.lede{font:400 clamp(1.25rem,1.9vw,1.7rem)/1.3 var(--display);letter-spacing:-.01em;color:var(--plum)}
+.lede em{color:var(--rose);font-weight:500}
+.cue{margin-top:.9rem;font-size:.95rem;font-weight:500;color:#6E5A69}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2rem}
 .kit .wide{grid-column:1/-1}.kit dt{font-weight:600;color:var(--rose)}.kit dd{margin:0;line-height:1.45}
+.toolkit{margin-top:clamp(3rem,6vw,5rem);border-top:1.5px solid color-mix(in srgb,var(--plum) 25%,transparent);padding-top:1.6rem;display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:1.5rem clamp(2rem,5vw,5rem)}
+.toolkit h3{font-size:clamp(1.6rem,2.4vw,2.2rem);color:var(--plum)}
 
 /* ---------- Work ---------- */
 .work{padding:var(--pad) var(--gutter)}
@@ -115,62 +121,113 @@ figcaption{font-size:1rem}
 .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem}
 .tags li{font-size:.85rem;font-weight:600;padding:.2rem .65rem;border-radius:99px;background:var(--blush)}
 
-/* ---------- Outside class ---------- */
-.outside{padding:var(--pad) var(--gutter)}
-.outside>header{margin-bottom:clamp(3rem,6vw,5rem)}
-.outside>header p{margin-top:1rem}
-.hobby{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(2.5rem,5vw,4.5rem);border-top:1.5px solid color-mix(in srgb,var(--plum) 14%,transparent)}
-.hobby h3{font-size:clamp(2rem,3.4vw,3.2rem);margin-bottom:1rem;color:var(--plum)}
-.hobby .hint{margin-top:1.25rem;font-size:1rem;color:#6E5A69}
-.season{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1.25rem}
-.viz{aspect-ratio:4/3;border-radius:10px;overflow:hidden;margin-bottom:.8rem}.viz svg{display:block;width:100%;height:100%}
-.season p{font-size:1rem;line-height:1.45}.season b{display:block;font-weight:600;color:var(--plum);margin-bottom:.2rem}
+/* ---------- Outside class: the dorm room ---------- */
+.outside{padding:var(--pad) var(--gutter);background:var(--rose);color:#FBEFF2}
+.outside .big{color:#FBEFF2}
+.outside>header p{color:#F3DCE3}
+.outside>header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem clamp(2rem,6vw,6rem);align-items:end;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.roomwrap{overflow:hidden}
+.room{position:relative;aspect-ratio:16/9;container-type:inline-size;overflow:hidden}
+.stage{position:absolute;inset:0;transform-origin:var(--ox,50%) var(--oy,50%);transition:transform .9s cubic-bezier(.65,0,.35,1),filter .9s}
+.room.zoomed .stage{transform:translate(var(--tx,0),var(--ty,0)) scale(2.6);filter:blur(2px) brightness(.9)}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bulb{animation:twinkle 2.4s ease-in-out var(--d) infinite alternate}
+@keyframes twinkle{from{opacity:1}to{opacity:.45}}
 
-/* bookshelf */
-.reading{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
-.reading .copy{order:2}
-.shelfwrap{display:grid;gap:2rem;min-width:0}.hobby>*{min-width:0}
-.shelf{display:flex;align-items:flex-end;gap:5px;padding:2rem 1.25rem 0;border-bottom:12px solid var(--plum);border-radius:0 0 4px 4px;box-shadow:0 14px 18px -14px rgba(59,41,56,.55);min-height:19rem}
-.spine{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:var(--w,3rem);height:var(--h,15rem);background:var(--c);color:var(--ink,#fff);border-radius:3px 3px 1px 1px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;padding:1rem 0;
- font:500 .9rem/1 var(--display);letter-spacing:-.01em;position:relative;box-shadow:inset -5px 0 8px -4px rgba(0,0,0,.25),inset 4px 0 6px -4px rgba(255,255,255,.3);transition:translate .4s cubic-bezier(.16,1,.3,1)}
-.spine::before,.spine::after{content:"";position:absolute;left:5px;right:5px;border-top:1.5px solid currentColor;opacity:.45}
-.spine::before{top:12px}.spine::after{bottom:12px}
-.spine:hover{translate:0 -8px}
-.spine[aria-pressed="true"]{translate:0 -18px}
-.spine:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
-.spine.lean{rotate:9deg;transform-origin:bottom left;margin-left:10px}
-.bookview{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:1rem;perspective:900px;max-width:30rem}
-.cover,.backcover{aspect-ratio:2/3;border-radius:3px 8px 8px 3px;padding:1.4rem;display:flex;flex-direction:column}
-.cover{background:var(--c,var(--rose));color:var(--ink,#fff);justify-content:space-between;box-shadow:inset 8px 0 10px -8px rgba(0,0,0,.35),0 16px 26px -16px rgba(59,41,56,.6)}
-.cover{position:relative;overflow:hidden}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover img[src=""],.cover img.fail{display:none}.cover img:not(.fail)~*{opacity:0}
-.cover b{font:500 clamp(1.4rem,2.2vw,1.9rem)/1.05 var(--display);letter-spacing:-.02em}
-.cover small{font-size:.85rem;opacity:.85}
-.backcover{aspect-ratio:auto;background:#fff;border:1px solid color-mix(in srgb,var(--plum) 12%,transparent);gap:.75rem}
+.books{position:absolute;left:9.6%;width:32%;top:13%;height:32.8%;display:flex;align-items:flex-end;gap:.12cqw;padding-left:.3cqw}
+.spine{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:var(--w);height:var(--h);background:var(--c);color:var(--ink,#fff);border-radius:.25cqw .25cqw .08cqw .08cqw;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;padding:.6cqw 0;overflow:hidden;white-space:nowrap;
+ font:500 1.15cqw/1 var(--display);position:relative;box-shadow:inset -.4cqw 0 .6cqw -.3cqw rgba(0,0,0,.28),inset .3cqw 0 .4cqw -.3cqw rgba(255,255,255,.35);transition:translate .35s cubic-bezier(.16,1,.3,1)}
+.spine::before,.spine::after{content:"";position:absolute;left:.3cqw;right:.3cqw;border-top:1px solid currentColor;opacity:.45}
+.spine::before{top:.7cqw}.spine::after{bottom:.7cqw}
+.spine:hover,.spine:focus-visible{translate:0 -1.2cqw}
+.spine:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.spine.lean{rotate:8deg;transform-origin:bottom left;margin-left:.3cqw}
+
+.hs{all:unset;box-sizing:border-box;position:absolute;cursor:zoom-in;border-radius:.6cqw;transition:box-shadow .3s,translate .3s cubic-bezier(.16,1,.3,1)}
+.hs:hover,.hs:focus-visible{box-shadow:0 0 0 .3cqw rgba(255,253,251,.9),0 0 2.4cqw .6cqw rgba(216,172,104,.55)}
+.hs:focus-visible{outline:3px solid var(--rose);outline-offset:.4cqw}
+.hs-board{left:58.75%;top:10.7%;width:33.75%;height:72.4%;border-radius:1cqw}
+.hs-ipod{left:23.4%;top:56%;width:5.2%;height:22.2%;border-radius:.9cqw}
+.hs-ipod svg{display:block;width:100%;height:100%;filter:drop-shadow(0 .3cqw .3cqw rgba(59,41,56,.35))}
+.hs-ipod:hover{translate:0 -.5cqw}
+.ping{position:absolute;inset:-1.2cqw;border-radius:30%;border:.2cqw solid var(--honey);animation:ping 2s cubic-bezier(0,0,.2,1) infinite;pointer-events:none}
+.room.seen .ping{display:none}
+@keyframes ping{0%{scale:.6;opacity:.9}80%,100%{scale:1.5;opacity:0}}
+.tag{position:absolute;font:italic 500 1.5cqw/1 var(--display);color:var(--rose);background:#FFFDFB;padding:.5cqw .9cqw;border-radius:.3cqw;box-shadow:0 .2cqw .6cqw rgba(59,41,56,.18);pointer-events:none;white-space:nowrap}
+.tag-books{left:11%;top:4%;rotate:-3deg}
+.tag-ipod{left:30.5%;top:52%;rotate:3deg}
+.tag-board{left:70%;top:86%;rotate:-2deg}
+.roomhint{display:none}
+
+/* zoomed-in views */
+.zoom{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:clamp(4rem,6vw,5rem) clamp(1rem,4vw,3rem) clamp(1rem,4vw,3rem);opacity:0;transition:opacity .45s .3s}
+.zoom.in{opacity:1}
+.zoom[hidden],.zp[hidden]{display:none!important}
+.scrim{position:absolute;inset:0;border:0;background:rgba(43,30,41,.62);backdrop-filter:blur(4px);cursor:zoom-out}
+.zclose{position:absolute;top:1rem;right:1rem;z-index:2;font:600 1rem var(--body);color:var(--plum);background:#FFFDFB;border:0;border-radius:99px;padding:.6rem 1.1rem;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+.zclose:hover{background:var(--blush)}
+.zp{position:relative;max-height:100%;overflow:auto;translate:0 18px;transition:translate .6s cubic-bezier(.16,1,.3,1) .3s}
+.zoom.in .zp{translate:0 0}
+.zp h3{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.08}
+.paper{background:#FFFDFB;border-radius:16px;padding:clamp(1.5rem,3vw,2.75rem);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+
+/* iPod */
+.zp-ipod{display:flex;align-items:center;gap:clamp(2rem,5vw,4.5rem);overflow:visible}
+.zcopy{max-width:22rem;color:#FBF4F1}
+.zcopy h3{color:#fff;font-style:italic}
+.zcopy p{margin-top:1rem;font-size:1rem;color:#E9DCE3}
+.ipod{flex:none;font-size:clamp(11px,1.95vh,16px);width:17em;padding:1.15em 1.15em 1.4em;border-radius:1.7em;background:linear-gradient(155deg,#FFFFFF,#ECEAEE 55%,#D8D4DB);box-shadow:inset 0 0 0 1px #fff,inset 0 -4px 8px rgba(0,0,0,.07),0 40px 70px -24px rgba(0,0,0,.7)}
+.screen{height:17.5em;border:.4em solid #26252A;border-radius:.6em;background:#F2F5F8;display:flex;flex-direction:column;overflow:hidden;font-family:"Figtree",sans-serif}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:.3em .7em;background:linear-gradient(#FDFDFE,#D5DAE1);border-bottom:1px solid #A4ACB7;font-size:.78em;font-weight:600;color:#26252A}
+.batt{width:1.9em;height:.85em;border:1.5px solid #26252A;border-radius:2px;position:relative;background:linear-gradient(90deg,#5FBF5A 70%,transparent 70%)}
+.batt::after{content:"";position:absolute;right:-4px;top:25%;height:50%;width:2px;background:#26252A}
+.songs{list-style:none;padding:0;margin:0;flex:1;overflow-y:auto;scrollbar-width:thin}
+.song{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:1.85em 1fr auto;gap:.55em;align-items:center;padding:.26em .6em;font-size:.82em;line-height:1.15;color:#26252A}
+.song img{width:1.85em;height:1.85em;border-radius:2px;object-fit:cover;background:#ccc}
+.song span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.86em;color:#5D6470}.song b{display:block;font-size:1.16em;color:inherit;overflow:hidden;text-overflow:ellipsis}
+.song i{width:.9em;height:.9em}
+.song.sel{background:linear-gradient(#6AAEF0,#2F74CF);color:#fff}.song.sel span{color:#E3EEFB}
+.song.playing i{background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.song:focus-visible{outline:2px solid #2F74CF;outline-offset:-2px}
+.np{border-top:1px solid #C3C9D2;padding:.4em .7em .55em;background:#E7ECF2;font-size:.74em;color:#26252A}
+.np-text{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.np-bar{display:block;height:.45em;margin-top:.35em;border-radius:99px;background:#C7CED8;overflow:hidden}
+.np-bar i{display:block;height:100%;width:var(--t,0%);background:linear-gradient(#6AAEF0,#2F74CF)}
+.wheel{position:relative;width:11.6em;height:11.6em;margin:1.35em auto 0;border-radius:50%;background:linear-gradient(#FBFBFC,#E4E2E7);box-shadow:inset 0 1px 3px rgba(0,0,0,.16),0 1px 0 #fff}
+.wheel button{all:unset;position:absolute;cursor:pointer;color:#A19DA6;display:grid;place-items:center;border-radius:6px}
+.wheel button:hover{color:#5D5963}
+.wheel button:focus-visible{outline:2px solid #2F74CF}
+.wheel svg{width:1.7em;fill:currentColor}
+.wheel .w-menu{top:.75em;left:50%;translate:-50% 0;font:700 .8em/1 "Figtree",sans-serif;letter-spacing:.06em;padding:.3em .4em}
+.wheel .w-prev{left:.85em;top:50%;translate:0 -50%;padding:.4em}
+.wheel .w-next{right:.85em;top:50%;translate:0 -50%;padding:.4em}
+.wheel .w-play{bottom:.85em;left:50%;translate:-50% 0;padding:.4em}
+.wheel .w-hub{left:50%;top:50%;width:4.4em;height:4.4em;translate:-50% -50%;border-radius:50%;background:linear-gradient(#F2F0F3,#FFFFFF);box-shadow:0 0 0 1px #D9D4DC,0 1px 2px rgba(0,0,0,.12)}
+.wheel .w-hub:active{background:#ECE9EE}
+
+/* books */
+.zp-books{width:min(50rem,100%)}
+.zp-books h3{color:var(--rose);max-width:22ch;margin-bottom:clamp(1.25rem,3vw,2rem)}
+.bookview{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);perspective:900px}
+.cover{position:relative;overflow:hidden;aspect-ratio:2/3;border-radius:3px 8px 8px 3px;padding:1.4rem;display:flex;flex-direction:column;justify-content:space-between;background:var(--c,var(--rose));color:var(--ink,#fff);box-shadow:inset 8px 0 10px -8px rgba(0,0,0,.35),0 16px 26px -16px rgba(59,41,56,.6)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover img.fail{display:none}.cover img:not(.fail)~*{opacity:0}
+.cover b{font:500 1.6rem/1.05 var(--display)}.cover small{font-size:.85rem;opacity:.85}
+.backcover{display:flex;flex-direction:column;gap:.4rem;align-self:center}
+.backcover b{font:500 clamp(1.4rem,2.4vw,2rem)/1.1 var(--display);color:var(--plum)}
 .backcover span{font-weight:600;color:var(--rose)}
-.backcover p{font-size:1rem;line-height:1.5}
+.backcover p{margin-top:.6rem;font-size:1.02rem;line-height:1.55}
+.bnav{display:flex;align-items:center;gap:1rem;margin-top:1.5rem}
+.bnav button{font:600 1.2rem var(--body);width:2.75rem;height:2.75rem;border-radius:50%;border:1.5px solid var(--plum);background:none;color:var(--plum);cursor:pointer}
+.bnav button:hover{background:var(--blush)}
+.bcount{font-weight:600;font-variant-numeric:tabular-nums;color:#6E5A69}
 
-/* record player */
-.music{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.player{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:center}
-.deck{position:relative;aspect-ratio:6/5;background:linear-gradient(160deg,#EFE4E8,#E3D2D8);border-radius:20px;box-shadow:0 2px 0 rgba(255,255,255,.7) inset,0 24px 40px -24px rgba(59,41,56,.55)}
-.platter{position:absolute;left:7%;top:50%;translate:0 -50%;width:72%;aspect-ratio:1;border-radius:50%;background:#CDBAC1;box-shadow:inset 0 2px 6px rgba(0,0,0,.2)}
-.record{position:absolute;inset:3%;border-radius:50%;background:repeating-radial-gradient(circle,#231A20 0 1.5px,#30252C 1.5px 3px);box-shadow:0 4px 10px rgba(0,0,0,.35);display:grid;place-items:center;transition:opacity .4s}
-.record::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 40deg,rgba(255,255,255,.12) 55deg,transparent 70deg 220deg,rgba(255,255,255,.08) 235deg,transparent 250deg)}
-.label{width:36%;aspect-ratio:1;border-radius:50%;background:var(--rose) var(--art,none) center/cover;color:#fff;display:grid;place-content:center;text-align:center;padding:.4rem;font:500 .8rem/1.15 var(--display);position:relative}
-.label::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#E3D2D8}
-.deck.playing .record{animation:spin 1.8s linear infinite}
-@keyframes spin{to{rotate:360deg}}
-.arm{position:absolute;right:6%;top:8%;width:30%;height:78%;transform-origin:78% 9%;rotate:-14deg;transition:rotate 1s cubic-bezier(.65,0,.35,1);overflow:visible;fill:none;stroke:var(--plum);stroke-linecap:round}
-.deck.playing .arm{rotate:14deg}
-.sleeves{display:grid;gap:.3rem}
-.sleeve{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:2.9rem 1fr auto;gap:.8rem;align-items:center;padding:.4rem .6rem .4rem .4rem;border-radius:8px;border:1.5px solid transparent;transition:background .25s,border-color .25s}
-.sleeve:hover{background:#fff}
-.sleeve[aria-pressed="true"]{background:#fff;border-color:var(--rose)}
-.sleeve:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
-.sleeve img{width:2.9rem;aspect-ratio:1;border-radius:3px;object-fit:cover;background:var(--blush)}
-.sleeve span{font-size:.9rem;color:#6E5A69;line-height:1.3;min-width:0}.sleeve b{display:block;font-weight:600;color:var(--plum);font-size:1rem}
-.sleeve em{font-style:normal;font-size:.85rem;font-weight:600;color:var(--rose)}
-.now{font-size:1rem;margin-top:.5rem;min-height:1.6em}
+/* trends */
+.zp-trends{width:min(68rem,100%)}
+.zp-trends h3{color:var(--rose);margin-bottom:.8rem}
+.zp-trends>p{margin-bottom:clamp(1.5rem,3vw,2.25rem)}
+.season{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem 1.25rem}
+.viz{aspect-ratio:4/3;border-radius:10px;overflow:hidden;margin-bottom:.8rem}.viz svg{display:block;width:100%;height:100%}
+.season p{font-size:.98rem;line-height:1.45}.season b{display:block;font-weight:600;color:var(--plum);margin-bottom:.2rem}
 
 /* ---------- End ---------- */
 .end{background:var(--plum);color:var(--mist);padding:clamp(5rem,10vw,9rem) var(--gutter);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(3rem,6vw,6rem);align-items:center}
@@ -222,19 +279,21 @@ figcaption{font-size:1rem}
 .rail span{position:absolute;right:calc(100% + .85rem);top:50%;translate:.4rem -50%;white-space:nowrap;font-size:.9rem;font-weight:600;color:var(--plum);background:#fff;border:1px solid color-mix(in srgb,var(--plum) 14%,transparent);border-radius:5px;padding:.15rem .6rem;opacity:0;pointer-events:none;transition:opacity .25s,translate .35s cubic-bezier(.16,1,.3,1);box-shadow:0 6px 14px -8px rgba(59,41,56,.35)}
 .rail li.on span,.rail:hover span,.rail a:focus-visible span{opacity:1;translate:0 -50%}
 .rail li.on span{color:var(--rose)}
-@media (min-width:1100px){.measure,.hello,.work,.projects,.outside,.end{padding-right:max(var(--gutter),9rem)}}
-@media (min-width:761px) and (max-width:1099px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.measure,.work,.projects,.outside,.end{padding-right:max(var(--gutter),9rem)}}
+@media (min-width:761px) and (max-width:1099px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}.season{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.rail{height:min(48vh,20rem)}.rail li.on span{opacity:0}.rail li.on.flash span,.rail:hover li.on span{opacity:1;translate:0 -50%}.rail:hover span{opacity:0}}
 
 @media (max-width:760px){
  .name{font-size:25vw}.facts{flex-direction:column}.foot{flex-direction:column;align-items:flex-start;gap:1rem}
- .kit{grid-template-columns:none}
- .hobby,.reading,.music,.player,.bookview{grid-template-columns:minmax(0,1fr)}.reading .copy{order:0}
- .shelf{overflow-x:auto;min-height:17rem;padding-inline:.75rem}.spine{height:calc(var(--h) * .78);width:calc(var(--w) * .85)}
- .bookview{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.backcover{aspect-ratio:auto}
+ .kit,.toolkit,.outside>header{grid-template-columns:minmax(0,1fr)}
+ .foot{gap:1.25rem}.intro{max-width:none}.polaroid{width:6.2rem}.lede{font-size:1.2rem}
+ .roomwrap{overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gutter));border-radius:0}.room{width:760px}
+ .roomhint{display:block;margin-top:.8rem;font-size:.95rem;color:#F3DCE3}
+ .zp-ipod{flex-direction:column;gap:1.25rem}.zcopy{text-align:center}.zcopy p{display:none}.zcopy h3{font-size:1.5rem}
+ .bookview{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.cover{padding:1rem}
+ .season{grid-template-columns:minmax(0,1fr)}
  .plist{grid-template-columns:minmax(0,1fr)}.ptoggle{min-height:0}.pcard.is-open{display:block}.pdetail{padding:0 1.4rem 1.4rem}
- .hello,.measure header{grid-template-columns:minmax(0,1fr)}
- .hello{gap:2.5rem;padding-inline:var(--gutter)}.polaroid{width:82%;max-width:20rem}
+ .measure header{grid-template-columns:minmax(0,1fr)}
  .measure{padding-right:2.25rem}.measure header p{display:none}.anim .measure header{margin-bottom:.5rem}
  .plot{gap:.55rem;padding-top:3rem;padding-bottom:.8rem}.row{height:auto;padding-top:2.75rem}
  .rib{position:relative;inset:auto;display:block;height:1.4rem;margin-left:var(--a)}
@@ -254,7 +313,13 @@ figcaption{font-size:1rem}
  <div class="frame">
   <div class="hero">
    <div class="facts"><p>Information Systems Management at NYU</p><p>Currently in New York City</p></div>
-   <div class="foot"><h1 class="name"><span>Parkhi</span><span>Shah</span></h1><p class="cue">Scroll to untangle</p></div>
+   <div class="foot">
+    <h1 class="name"><span>Parkhi</span><span><em>Shah</em></span></h1>
+    <div class="intro">
+     <figure class="polaroid"><img class="portrait" src="portrait.jpg" width="999" height="1250" alt="Parkhi Shah, smiling, in glasses and a white T-shirt" decoding="async"><figcaption>hi from NYC</figcaption></figure>
+     <div><p class="lede">Hi! I’m a junior at NYU, and I love learning how <em>data</em> shapes the <em>decisions</em> a business makes.</p><p class="cue">Scroll to untangle ↓</p></div>
+    </div>
+   </div>
   </div>
   <section class="measure" id="experience">
    <header><h2 class="big">My experience, in order.</h2>
@@ -278,11 +343,17 @@ figcaption{font-size:1rem}
  </div>
 </section>
 
-<section class="hello" id="about">
- <figure class="polaroid"><img class="portrait" src="portrait.jpg" width="999" height="1250" alt="Parkhi Shah, smiling, in glasses and a white T-shirt" loading="lazy" decoding="async"><figcaption>Hi from New York</figcaption></figure>
- <div>
-  <h2>Hi! I am Parkhi.</h2>
-  <p>I am a junior at NYU studying Information Systems Management, and I am interested in all things analytics. Over the years I have worked a wide variety of on-campus jobs and gotten a lot of experience in customer service, data analysis and leadership.</p>
+<section class="work" id="work">
+ <header><h2 class="big">Where I’ve worked</h2><p>Six roles across campus, startups and the arts.</p></header>
+ <ol class="cards">
+  <li class="card" style="--c:#C17A52"><h3>Skirball Center for the Performing Arts</h3><span class="role">Box Office Cashier, NYU</span><time>Oct 2026 to now</time><p>Handle 100+ guest questions a day during live events, and track recurring issues to suggest fixes to the guest experience.</p></li>
+  <li class="card" style="--c:#7F8AA5"><h3>PAWS</h3><span class="role">Peer Ambassador for Wellness and Support, Penn State Harrisburg</span><time>Dec 2025 to Aug 2026</time><p>Planned wellness programs with 3 campus offices, and analyzed survey data from 200+ students in SQL to find engagement gaps.</p></li>
+  <li class="card" style="--c:#A85F78"><h3>Ingredientz.co</h3><span class="role">Investor Relations Intern, New Delhi</span><time>May to Aug 2025</time><p>Screened 500+ angel investors and micro-VCs, analyzed two quarters of revenue data in SQL and Excel, and built 15+ pitch decks.</p></li>
+  <li class="card" style="--c:#5B4660"><h3>Global Engagement Office</h3><span class="role">Global Community Leader, Penn State Harrisburg</span><time>Mar 2025 to Aug 2026</time><p>Ran 20+ cultural events for 300+ students, improved coordination by 20% by automating communications with AI agents, and handled 100+ front-desk queries a day.</p></li>
+  <li class="card" style="--c:#5E7F7B"><h3>Kulkarni Theatre</h3><span class="role">Assistant to the Arts Manager, Penn State Harrisburg</span><time>Jan 2025 to Aug 2026</time><p>Improved team efficiency by 30% with Excel trackers and AI agents for scheduling, and turned a root-cause fix for scheduling conflicts into a repeatable workflow.</p></li>
+  <li class="card" style="--c:#D2A45E"><h3>ShahTC</h3><span class="role">Marketing Intern, New Delhi</span><time>May to Jun 2023</time><p>Tracked campaign KPIs and helped write data-driven marketing content that improved reach by 20%+.</p></li>
+ </ol>
+ <div class="toolkit"><h3>What I bring</h3>
   <dl class="kit">
    <div><dt>Graduating</dt><dd>May 2028</dd></div>
    <div><dt>GPA</dt><dd>3.77, Dean’s List</dd></div>
@@ -293,20 +364,8 @@ figcaption{font-size:1rem}
  </div>
 </section>
 
-<section class="work" id="work">
- <header><h2 class="big">Where I’ve worked</h2><p>Six roles, newest first.</p></header>
- <ol class="cards">
-  <li class="card" style="--c:#C17A52"><h3>Skirball Center for the Performing Arts</h3><span class="role">Box Office Cashier, NYU</span><time>Oct 2026 to now</time><p>Handle 100+ guest questions a day during live events, and track recurring issues to suggest fixes to the guest experience.</p></li>
-  <li class="card" style="--c:#7F8AA5"><h3>PAWS</h3><span class="role">Peer Ambassador for Wellness and Support, Penn State Harrisburg</span><time>Dec 2025 to Aug 2026</time><p>Planned wellness programs with 3 campus offices, and analyzed survey data from 200+ students in SQL to find engagement gaps.</p></li>
-  <li class="card" style="--c:#A85F78"><h3>Ingredientz.co</h3><span class="role">Investor Relations Intern, New Delhi</span><time>May to Aug 2025</time><p>Screened 500+ angel investors and micro-VCs, analyzed two quarters of revenue data in SQL and Excel, and built 15+ pitch decks.</p></li>
-  <li class="card" style="--c:#5B4660"><h3>Global Engagement Office</h3><span class="role">Global Community Leader, Penn State Harrisburg</span><time>Mar 2025 to Aug 2026</time><p>Ran 20+ cultural events for 300+ students, improved coordination by 20% by automating communications with AI agents, and handled 100+ front-desk queries a day.</p></li>
-  <li class="card" style="--c:#5E7F7B"><h3>Kulkarni Theatre</h3><span class="role">Assistant to the Arts Manager, Penn State Harrisburg</span><time>Jan 2025 to Aug 2026</time><p>Improved team efficiency by 30% with Excel trackers and AI agents for scheduling, and turned a root-cause fix for scheduling conflicts into a repeatable workflow.</p></li>
-  <li class="card" style="--c:#D2A45E"><h3>ShahTC</h3><span class="role">Marketing Intern, New Delhi</span><time>May to Jun 2023</time><p>Tracked campaign KPIs and helped write data-driven marketing content that improved reach by 20%+.</p></li>
- </ol>
-</section>
-
 <section class="projects" id="projects">
- <header><h2 class="big">Projects</h2><p>Four projects, newest first. Open one to see the details.</p></header>
+ <header><h2 class="big">Projects</h2><p>Open one to see the details.</p></header>
  <ol class="plist">
   <li class="pcard">
    <button type="button" class="ptoggle" aria-expanded="false" aria-controls="pd1">
@@ -348,66 +407,63 @@ figcaption{font-size:1rem}
 </section>
 
 <section class="outside" id="interests">
- <header><h2 class="big">Outside class</h2><p>Three things I keep coming back to.</p></header>
+ <header><h2 class="big">Outside class</h2><p>The things I keep coming back to. Pick a book off the shelf, pick up the iPod, or click the board to see the trends I’m watching.</p></header>
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="t-purple" viewBox="0 0 240 180"><rect width="240" height="180" fill="#F2ECF5"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#E6DAF0" transform="rotate(-37 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#C9B3E0" transform="rotate(-22 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#A487C9" transform="rotate(-7 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#7E5FA8" transform="rotate(8 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#5B3F85" transform="rotate(23 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#3E2A5E" transform="rotate(38 120 150)"/><circle cx="120" cy="150" r="5" fill="#F2ECF5" stroke="#3E2A5E" stroke-width="2"/></symbol><symbol id="t-shorts" viewBox="0 0 240 180"><rect width="240" height="180" fill="#E4ECE9"/><polyline points="20,84 60,76 100,70 140,54 180,46 218,28" fill="none" stroke="#95465F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="218" cy="28" r="4.5" fill="#95465F"/><text x="20" y="26" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#3B2938">economy</text><text x="20" y="40" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#95465F">doing well ↑</text><path d="M26 104 h50 l3 58 h-22 l-3 -31 l-3 31 h-22 z" fill="#5E7F7B"/><rect x="26" y="104" width="50" height="7" fill="#3B2938" opacity=".18"/><path d="M95 104 h50 l3 42 h-22 l-3 -23 l-3 23 h-22 z" fill="#7F8AA5"/><rect x="95" y="104" width="50" height="7" fill="#3B2938" opacity=".18"/><path d="M164 104 h50 l3 26 h-22 l-3 -14 l-3 14 h-22 z" fill="#D8AC68"/><rect x="164" y="104" width="50" height="7" fill="#3B2938" opacity=".18"/></symbol><symbol id="t-climate" viewBox="0 0 240 180"><rect width="240" height="180" fill="#F5EBDD"/><circle cx="196" cy="40" r="18" fill="#D8AC68"/><g stroke="#D8AC68" stroke-width="3" stroke-linecap="round"><path d="M196 10v-4M196 74v-4M166 40h-4M230 40h-4M175 19l-3-3M220 64l-3-3M175 61l-3 3M220 16l-3 3"/></g><line x1="16" y1="58" x2="160" y2="58" stroke="#3B2938" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#3B2938" stroke-width="2"><path d="M58 58v8M120 58v8"/></g><path d="M58 66 L34 80 L28 166 L88 166 L82 80 Z" fill="none" stroke="#3B2938" stroke-width="2" stroke-dasharray="5 4" opacity=".4"/><path d="M106 76 Q120 88 134 76 L139 80 L141 146 L99 146 L101 80 Z" fill="#A85F78"/><path d="M106 76 L120 66 L134 76" fill="none" stroke="#3B2938" stroke-width="2"/><path d="M94 112h8m-4-4 4 4-4 4" fill="none" stroke="#3B2938" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><g fill="none" stroke="#D8AC68" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M160 120q8-6 16 0t16 0t16 0"/><path d="M160 138q8-6 16 0t16 0t16 0"/><path d="M160 156q8-6 16 0t16 0t16 0"/></g></symbol><symbol id="t-lipstick" viewBox="0 0 240 180"><rect width="240" height="180" fill="#F3E4E9"/><polyline points="74,44 110,56 146,72 182,92 218,112" fill="none" stroke="#3B2938" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" opacity=".7"/><polyline points="74,126 110,112 146,92 182,72 218,48" fill="none" stroke="#95465F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="218" cy="48" r="4.5" fill="#95465F"/><text x="160" y="34" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#95465F">lipstick ↑</text><text x="150" y="132" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#3B2938">economy ↓</text><rect x="28" y="128" width="26" height="40" rx="3" fill="#3B2938"/><rect x="31" y="112" width="20" height="16" fill="#D8AC68"/><path d="M34 112 V88 L48 78 V112 Z" fill="#A85F78"/></symbol></svg>
+ <div class="roomwrap">
+  <div class="room" id="room">
+   <div class="stage">
+    <svg class="scene" viewBox="0 0 1600 900" aria-hidden="true">
+    <defs>
+     <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4C197"/><stop offset="1" stop-color="#CFA373"/></linearGradient>
+     <filter id="soft" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#2A0E18" flood-opacity=".35"/></filter>
+     <filter id="cast" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#2A0E18" flood-opacity=".45"/></filter>
+    </defs>
+    <!-- shelf unit -->
+    <g filter="url(#cast)">
+     <rect x="120" y="96" width="700" height="652" rx="6" fill="url(#wood)"/>
+    </g>
+    <rect x="140" y="116" width="660" height="296" fill="#6E2A3E"/><rect x="140" y="430" width="660" height="296" fill="#6E2A3E"/>
+    <rect x="140" y="116" width="660" height="40" fill="#000" opacity=".14"/><rect x="140" y="430" width="660" height="40" fill="#000" opacity=".14"/>
+    <rect x="140" y="412" width="660" height="18" fill="url(#wood)"/><rect x="140" y="412" width="660" height="4" fill="#F0D6B4"/>
+    <g stroke="#B98A5A" stroke-width="1.5" opacity=".5"><path d="M130 108 h300" /><path d="M460 112 h200" /><path d="M140 418 h260" /><path d="M470 422 h300" /><path d="M150 728 h240" /><path d="M500 732 h260" /></g>
+    <!-- top shelf: plant and bookend beside the books -->
+    <rect x="676" y="300" width="18" height="112" fill="#E9B949"/><rect x="676" y="394" width="60" height="18" fill="#E9B949"/>
+    <path d="M716 412 L722 344 H780 L786 412Z" fill="#F2EDE6"/><path d="M716 360 H786" stroke="#E0D6C9" stroke-width="3"/>
+    <g fill="#7FA36F"><path d="M751 346 C730 300 718 270 726 246 C744 268 752 306 751 346Z"/><path d="M751 346 C760 298 782 268 798 262 C796 292 774 322 751 346Z"/><path d="M751 346 C744 304 748 270 758 244 C768 274 762 312 751 346Z"/></g>
+    <!-- bottom shelf: records, iPod dock, headphones, candle -->
+    <rect x="150" y="560" width="10" height="154" rx="2" fill="#1F1B1E"/><rect x="164" y="566" width="10" height="148" rx="2" fill="#C94A4A"/><rect x="178" y="560" width="10" height="154" rx="2" fill="#E9B949"/><rect x="192" y="566" width="10" height="148" rx="2" fill="#1F1B1E"/><rect x="206" y="560" width="10" height="154" rx="2" fill="#5B7DB1"/><rect x="220" y="566" width="10" height="148" rx="2" fill="#E7A1B0"/><rect x="234" y="560" width="10" height="154" rx="2" fill="#2F5D50"/><rect x="248" y="566" width="10" height="148" rx="2" fill="#1F1B1E"/>
+    <rect x="352" y="700" width="126" height="26" rx="6" fill="#3A2E33"/><rect x="352" y="700" width="126" height="6" rx="3" fill="#57474E"/>
+    <g fill="none" stroke="#1F1B1E" stroke-width="12" stroke-linecap="round"><path d="M560 690 V640 a70 70 0 0 1 140 0 V690"/></g>
+    <rect x="546" y="650" width="34" height="68" rx="14" fill="#E7A1B0"/><rect x="680" y="650" width="34" height="68" rx="14" fill="#E7A1B0"/>
+    <rect x="740" y="660" width="44" height="66" rx="8" fill="#F3E6D3"/><rect x="740" y="660" width="44" height="12" fill="#C94A4A"/><path d="M762 660 v-12" stroke="#3B2938" stroke-width="2"/><path d="M762 646 c-6 -7 0 -16 0 -19 c4 5 7 12 0 19Z" fill="#F6C877"/>
 
- <div class="hobby" id="trends">
-  <div><h3>Fashion and beauty trends</h3>
-  <p>I follow fashion and beauty trends closely, and I’m curious how they get predicted: what’s in for a particular season, and why. It’s the same question as analytics, really: what does the data say people will want next?</p></div>
-  <ul class="season">
-   <li><div class="viz"><svg viewBox="0 0 240 180" role="img" aria-label="A fan of fabric swatches running from pale lilac to deep purple"><rect width="240" height="180" fill="#F2ECF5"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#E6DAF0" transform="rotate(-37 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#C9B3E0" transform="rotate(-22 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#A487C9" transform="rotate(-7 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#7E5FA8" transform="rotate(8 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#5B3F85" transform="rotate(23 120 150)"/><rect x="97" y="32" width="46" height="112" rx="5" fill="#3E2A5E" transform="rotate(38 120 150)"/><circle cx="120" cy="150" r="5" fill="#F2ECF5" stroke="#3E2A5E" stroke-width="2"/></svg></div><p><b>The rise of purple</b>From pale lilac to deep plum, purple keeps showing up across runways, stores and beauty.</p></li>
-   <li><div class="viz"><svg viewBox="0 0 240 180" role="img" aria-label="Three pairs of shorts, each shorter than the last, under a line labelled economy that rises"><rect width="240" height="180" fill="#E4ECE9"/><polyline points="20,84 60,76 100,70 140,54 180,46 218,28" fill="none" stroke="#95465F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="218" cy="28" r="4.5" fill="#95465F"/><text x="20" y="26" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#3B2938">economy</text><text x="20" y="40" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#95465F">doing well ↑</text><path d="M26 104 h50 l3 58 h-22 l-3 -31 l-3 31 h-22 z" fill="#5E7F7B"/><rect x="26" y="104" width="50" height="7" fill="#3B2938" opacity=".18"/><path d="M95 104 h50 l3 42 h-22 l-3 -23 l-3 23 h-22 z" fill="#7F8AA5"/><rect x="95" y="104" width="50" height="7" fill="#3B2938" opacity=".18"/><path d="M164 104 h50 l3 26 h-22 l-3 -14 l-3 14 h-22 z" fill="#D8AC68"/><rect x="164" y="104" width="50" height="7" fill="#3B2938" opacity=".18"/></svg></div><p><b>Short shorts, strong economy</b>A newer take on the old hemline theory: the idea that men’s shorts get shorter when the economy is doing well.</p></li>
-   <li><div class="viz"><svg viewBox="0 0 240 180" role="img" aria-label="A heavy coat drawn faintly next to a light top on a clothes rail under a hot sun"><rect width="240" height="180" fill="#F5EBDD"/><circle cx="196" cy="40" r="18" fill="#D8AC68"/><g stroke="#D8AC68" stroke-width="3" stroke-linecap="round"><path d="M196 10v-4M196 74v-4M166 40h-4M230 40h-4M175 19l-3-3M220 64l-3-3M175 61l-3 3M220 16l-3 3"/></g><line x1="16" y1="58" x2="160" y2="58" stroke="#3B2938" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#3B2938" stroke-width="2"><path d="M58 58v8M120 58v8"/></g><path d="M58 66 L34 80 L28 166 L88 166 L82 80 Z" fill="none" stroke="#3B2938" stroke-width="2" stroke-dasharray="5 4" opacity=".4"/><path d="M106 76 Q120 88 134 76 L139 80 L141 146 L99 146 L101 80 Z" fill="#A85F78"/><path d="M106 76 L120 66 L134 76" fill="none" stroke="#3B2938" stroke-width="2"/><path d="M94 112h8m-4-4 4 4-4 4" fill="none" stroke="#3B2938" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><g fill="none" stroke="#D8AC68" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M160 120q8-6 16 0t16 0t16 0"/><path d="M160 138q8-6 16 0t16 0t16 0"/><path d="M160 156q8-6 16 0t16 0t16 0"/></g></svg></div><p><b>Climate and what we wear</b>Warmer, less predictable seasons are changing what gets designed and bought: lighter layers and fewer heavy coats.</p></li>
-   <li><div class="viz"><svg viewBox="0 0 240 180" role="img" aria-label="A lipstick next to two lines: economy falling while lipstick rises"><rect width="240" height="180" fill="#F3E4E9"/><polyline points="74,44 110,56 146,72 182,92 218,112" fill="none" stroke="#3B2938" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" opacity=".7"/><polyline points="74,126 110,112 146,92 182,72 218,48" fill="none" stroke="#95465F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="218" cy="48" r="4.5" fill="#95465F"/><text x="160" y="34" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#95465F">lipstick ↑</text><text x="150" y="132" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#3B2938">economy ↓</text><rect x="28" y="128" width="26" height="40" rx="3" fill="#3B2938"/><rect x="31" y="112" width="20" height="16" fill="#D8AC68"/><path d="M34 112 V88 L48 78 V112 Z" fill="#A85F78"/></svg></div><p><b>The lipstick effect</b>When money is tight, people tend to skip big purchases but still buy small treats, like a new lip product.</p></li>
-  </ul>
- </div>
-
- <div class="hobby reading" id="reading">
-  <div class="copy"><h3>My bookshelf</h3>
-  <p>I like to read. These are the ten books I’ve read so far.</p>
-  <p class="hint">Pick a book off the shelf to see its cover and blurb.</p></div>
-  <div class="shelfwrap">
-   <div class="shelf" role="group" aria-label="Books I’ve read">
-    <button type="button" class="spine" style="--c:#A85F78;--w:3.1rem;--h:17rem" aria-pressed="true" aria-label="The Spanish Love Deception by Elena Armas" data-title="The Spanish Love Deception" data-author="Elena Armas" data-cover="book-spanish-love-deception.jpg" data-blurb="Catalina needs a date for her sister’s wedding in Spain, and fast. The only person who offers is Aaron Blackford, the colleague she can’t stand. A fake-dating romance about letting someone see the real you.">The Spanish Love Deception</button>
-    <button type="button" class="spine" style="--c:#646E8C;--w:2.8rem;--h:15.5rem" aria-pressed="false" aria-label="Better Than the Movies by Lynn Painter" data-title="Better Than the Movies" data-author="Lynn Painter" data-cover="book-better-than-the-movies.jpg" data-blurb="Hopeless romantic Liz wants a movie-worthy love story with her childhood crush. To get it, she teams up with Wes, the annoying boy next door, and the plan doesn’t go the way she expected.">Better Than the Movies</button>
-    <button type="button" class="spine" style="--c:#57766F;--w:2.9rem;--h:16rem" aria-pressed="false" aria-label="Nothing Like the Movies by Lynn Painter" data-title="Nothing Like the Movies" data-author="Lynn Painter" data-cover="book-nothing-like-the-movies.jpg" data-blurb="The sequel to Better Than the Movies, told by Wes. He broke Liz’s heart, and now that they’re at college together he’s determined to win her back with big rom-com gestures. Liz isn’t buying it.">Nothing Like the Movies</button>
-    <button type="button" class="spine" style="--c:#D8AC68;--w:3.3rem;--h:14.5rem;--ink:#3B2938" aria-pressed="false" aria-label="The Love Hypothesis by Ali Hazelwood" data-title="The Love Hypothesis" data-author="Ali Hazelwood" data-cover="book-love-hypothesis.jpg" data-blurb="To convince her best friend she’s moved on, PhD student Olive kisses the first man she sees: Adam Carlsen, the department’s most intimidating professor. Then he agrees to fake-date her.">The Love Hypothesis</button>
-    <button type="button" class="spine" style="--c:#EBD3D9;--w:3.6rem;--h:13.5rem;--ink:#3B2938" aria-pressed="false" aria-label="101 Essays That Will Change the Way You Think by Brianna Wiest" data-title="101 Essays That Will Change the Way You Think" data-author="Brianna Wiest" data-cover="book-101-essays.jpg" data-blurb="Short essays on self-awareness, habits and emotional intelligence: noticing the patterns in how you think, and choosing to change them.">101 Essays</button>
-    <button type="button" class="spine" style="--c:#5B4660;--w:2.7rem;--h:15rem" aria-pressed="false" aria-label="Beach Read by Emily Henry" data-title="Beach Read" data-author="Emily Henry" data-cover="book-beach-read.jpg" data-blurb="A romance writer who has stopped believing in love and a literary novelist with writer’s block end up neighbours for the summer, and bet each other they can write in the other’s genre.">Beach Read</button>
-    <button type="button" class="spine" style="--c:#95465F;--w:3rem;--h:16.5rem" aria-pressed="false" aria-label="Book Lovers by Emily Henry" data-title="Book Lovers" data-author="Emily Henry" data-cover="book-book-lovers.jpg" data-blurb="Literary agent Nora is everyone’s idea of the big-city villain in a romance novel. On a trip to a small town with her sister, she keeps running into Charlie, a brooding editor from back home.">Book Lovers</button>
-    <button type="button" class="spine" style="--c:#E8CB98;--w:3.2rem;--h:17.5rem;--ink:#3B2938" aria-pressed="false" aria-label="People We Meet on Vacation by Emily Henry" data-title="People We Meet on Vacation" data-author="Emily Henry" data-cover="book-people-we-meet-on-vacation.jpg" data-blurb="Poppy and Alex are best friends who took one summer trip together every year, until something went wrong two years ago. Poppy plans one more vacation to fix it.">People We Meet on Vacation</button>
-    <button type="button" class="spine" style="--c:#33544F;--w:2.8rem;--h:14rem" aria-pressed="false" aria-label="Fake Skating by Lynn Painter" data-title="Fake Skating" data-author="Lynn Painter" data-cover="book-fake-skating.jpg" data-blurb="Dani moves back to Minnesota for senior year and finds her childhood best friend Alec has become the town’s hockey star. When they’re forced to pretend to date, old feelings and family secrets come back up.">Fake Skating</button>
-    <button type="button" class="spine lean" style="--c:#C98A9C;--w:3.4rem;--h:16rem;--ink:#3B2938" aria-pressed="false" aria-label="Everything I Know About Love by Dolly Alderton" data-title="Everything I Know About Love" data-author="Dolly Alderton" data-cover="book-everything-i-know-about-love.jpg" data-blurb="Dolly Alderton’s memoir of growing up in London: bad dates, big nights out, and the friendships that turn out to be the real love story.">Everything I Know About Love</button>
-   </div>
-   <div class="bookview" aria-live="polite">
-    <div class="cover"><img src="book-spanish-love-deception.jpg" alt="Cover of The Spanish Love Deception" loading="lazy"><b class="bt"></b><small class="ba"></small></div>
-    <div class="backcover"><span>On the back</span><p class="bb"></p></div>
-   </div>
-  </div>
- </div>
-
- <div class="hobby music" id="music">
-  <div><h3>On the record player</h3>
-  <p>I like listening to music on vinyl. These are the songs I keep putting on at the moment.</p>
-  <p class="hint">Choose a song to play a 30-second preview.</p></div>
-  <div class="player">
-   <div class="deck">
-    <div class="platter"><div class="record"><div class="label"></div></div></div>
-    <svg class="arm" viewBox="0 0 100 220" aria-hidden="true"><circle cx="78" cy="20" r="13" stroke-width="7"/><path d="M78 20 70 170 52 196" stroke-width="5"/><path d="M45 190l14 12" stroke-width="12"/></svg>
-   </div>
-   <div>
-    <div class="sleeves">
-     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/bb/5b/42bb5b21-2550-6205-bf3c-334b0e7d6199/mzaf_17462928687872215879.plus.aac.p.m4a" aria-pressed="false" data-art="song-man-i-need.jpg" data-artist="Olivia Dean"><img src="song-man-i-need.jpg" alt="" loading="lazy"><span><b>Man I Need</b>Olivia Dean</span><em>Play</em></button>
-     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/99/e6/4999e60f-e2c7-b9f9-f1b7-aad74b787f21/mzaf_12717219127350994233.plus.aac.p.m4a" aria-pressed="false" data-art="song-nice-to-each-other.jpg" data-artist="Olivia Dean"><img src="song-nice-to-each-other.jpg" alt="" loading="lazy"><span><b>Nice To Each Other</b>Olivia Dean</span><em>Play</em></button>
-     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/3e/67/d53e6714-03cb-7365-9351-c280e8abac35/mzaf_10316874145459051650.plus.aac.p.m4a" aria-pressed="false" data-art="song-false-god.jpg" data-artist="Taylor Swift"><img src="song-false-god.jpg" alt="" loading="lazy"><span><b>False God</b>Taylor Swift</span><em>Play</em></button>
-     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/19/98/af1998ee-ed0e-4655-ec27-610c78dcb4fc/mzaf_18150537039377466708.plus.aac.p.m4a" aria-pressed="false" data-art="song-aint-in-la.jpg" data-artist="ADÉLA"><img src="song-aint-in-la.jpg" alt="" loading="lazy"><span><b>Ain’t In LA</b>ADÉLA</span><em>Play</em></button>
-     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/97/06/d4970622-b87b-9af3-b375-21af92396852/mzaf_1443470814230920096.plus.aac.p.m4a" aria-pressed="false" data-art="song-earrings.jpg" data-artist="Malcolm Todd"><img src="song-earrings.jpg" alt="" loading="lazy"><span><b>Earrings</b>Malcolm Todd</span><em>Play</em></button>
-     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f2/4a/6f/f24a6f6b-a979-f764-8637-285a168e6fe7/mzaf_14662801862387515821.plus.aac.p.m4a" aria-pressed="false" data-art="song-barbaad.jpg" data-artist="The Rish &amp; Jubin Nautiyal"><img src="song-barbaad.jpg" alt="" loading="lazy"><span><b>Barbaad</b>The Rish &amp; Jubin Nautiyal</span><em>Play</em></button>
-     <button type="button" class="sleeve" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/b0/33/43b0337b-7b7b-ac22-f480-efd488b1b729/mzaf_15425196939955671164.plus.aac.p.m4a" aria-pressed="false" data-art="song-safarnama.jpg" data-artist="Lucky Ali"><img src="song-safarnama.jpg" alt="" loading="lazy"><span><b>Safarnama</b>Lucky Ali</span><em>Play</em></button>
+    <!-- trend board -->
+    <g filter="url(#cast)"><rect x="940" y="96" width="540" height="652" rx="10" fill="#8E6A55"/></g>
+    <rect x="958" y="114" width="504" height="616" rx="4" fill="#D6B07F"/>
+    <g fill="#BF955F"><circle cx="960" cy="120" r="2.4"/><circle cx="1021" cy="163" r="2.4"/><circle cx="1082" cy="206" r="2.4"/><circle cx="1143" cy="249" r="2.4"/><circle cx="1204" cy="292" r="2.4"/><circle cx="1265" cy="335" r="2.4"/><circle cx="1326" cy="378" r="2.4"/><circle cx="1387" cy="421" r="2.4"/><circle cx="1448" cy="464" r="2.4"/><circle cx="1009" cy="507" r="2.4"/><circle cx="1070" cy="550" r="2.4"/><circle cx="1131" cy="593" r="2.4"/><circle cx="1192" cy="636" r="2.4"/><circle cx="1253" cy="679" r="2.4"/><circle cx="1314" cy="122" r="2.4"/><circle cx="1375" cy="165" r="2.4"/><circle cx="1436" cy="208" r="2.4"/><circle cx="997" cy="251" r="2.4"/><circle cx="1058" cy="294" r="2.4"/><circle cx="1119" cy="337" r="2.4"/><circle cx="1180" cy="380" r="2.4"/><circle cx="1241" cy="423" r="2.4"/><circle cx="1302" cy="466" r="2.4"/><circle cx="1363" cy="509" r="2.4"/><circle cx="1424" cy="552" r="2.4"/><circle cx="985" cy="595" r="2.4"/><circle cx="1046" cy="638" r="2.4"/><circle cx="1107" cy="681" r="2.4"/><circle cx="1168" cy="124" r="2.4"/><circle cx="1229" cy="167" r="2.4"/><circle cx="1290" cy="210" r="2.4"/><circle cx="1351" cy="253" r="2.4"/><circle cx="1412" cy="296" r="2.4"/><circle cx="973" cy="339" r="2.4"/><circle cx="1034" cy="382" r="2.4"/><circle cx="1095" cy="425" r="2.4"/><circle cx="1156" cy="468" r="2.4"/><circle cx="1217" cy="511" r="2.4"/><circle cx="1278" cy="554" r="2.4"/><circle cx="1339" cy="597" r="2.4"/><circle cx="1400" cy="640" r="2.4"/><circle cx="961" cy="683" r="2.4"/><circle cx="1022" cy="126" r="2.4"/><circle cx="1083" cy="169" r="2.4"/><circle cx="1144" cy="212" r="2.4"/><circle cx="1205" cy="255" r="2.4"/><circle cx="1266" cy="298" r="2.4"/><circle cx="1327" cy="341" r="2.4"/><circle cx="1388" cy="384" r="2.4"/><circle cx="1449" cy="427" r="2.4"/><circle cx="1010" cy="470" r="2.4"/><circle cx="1071" cy="513" r="2.4"/><circle cx="1132" cy="556" r="2.4"/><circle cx="1193" cy="599" r="2.4"/><circle cx="1254" cy="642" r="2.4"/><circle cx="1315" cy="685" r="2.4"/><circle cx="1376" cy="128" r="2.4"/><circle cx="1437" cy="171" r="2.4"/><circle cx="998" cy="214" r="2.4"/><circle cx="1059" cy="257" r="2.4"/><circle cx="1120" cy="300" r="2.4"/><circle cx="1181" cy="343" r="2.4"/><circle cx="1242" cy="386" r="2.4"/><circle cx="1303" cy="429" r="2.4"/><circle cx="1364" cy="472" r="2.4"/><circle cx="1425" cy="515" r="2.4"/><circle cx="986" cy="558" r="2.4"/><circle cx="1047" cy="601" r="2.4"/><circle cx="1108" cy="644" r="2.4"/><circle cx="1169" cy="687" r="2.4"/><circle cx="1230" cy="130" r="2.4"/><circle cx="1291" cy="173" r="2.4"/><circle cx="1352" cy="216" r="2.4"/><circle cx="1413" cy="259" r="2.4"/><circle cx="974" cy="302" r="2.4"/><circle cx="1035" cy="345" r="2.4"/><circle cx="1096" cy="388" r="2.4"/><circle cx="1157" cy="431" r="2.4"/><circle cx="1218" cy="474" r="2.4"/><circle cx="1279" cy="517" r="2.4"/><circle cx="1340" cy="560" r="2.4"/><circle cx="1401" cy="603" r="2.4"/><circle cx="962" cy="646" r="2.4"/><circle cx="1023" cy="689" r="2.4"/><circle cx="1084" cy="132" r="2.4"/><circle cx="1145" cy="175" r="2.4"/><circle cx="1206" cy="218" r="2.4"/><circle cx="1267" cy="261" r="2.4"/><circle cx="1328" cy="304" r="2.4"/><circle cx="1389" cy="347" r="2.4"/></g>
+    <g transform="rotate(-3 1092.0 231.0)"><rect x="976" y="142" width="232" height="178.0" fill="#FFFDFB" filter="url(#soft)"/><svg x="984" y="150" width="216" height="162" viewBox="0 0 240 180"><use href="#t-purple"/></svg><circle cx="1092.0" cy="148" r="8" fill="#D94A5E"/><circle cx="1090.0" cy="146" r="2.5" fill="#fff" opacity=".6"/></g><g transform="rotate(2 1334.0 241.0)"><rect x="1218" y="152" width="232" height="178.0" fill="#FFFDFB" filter="url(#soft)"/><svg x="1226" y="160" width="216" height="162" viewBox="0 0 240 180"><use href="#t-shorts"/></svg><circle cx="1334.0" cy="158" r="8" fill="#D94A5E"/><circle cx="1332.0" cy="156" r="2.5" fill="#fff" opacity=".6"/></g><g transform="rotate(2 1096.0 481.0)"><rect x="980" y="392" width="232" height="178.0" fill="#FFFDFB" filter="url(#soft)"/><svg x="988" y="400" width="216" height="162" viewBox="0 0 240 180"><use href="#t-climate"/></svg><circle cx="1096.0" cy="398" r="8" fill="#D94A5E"/><circle cx="1094.0" cy="396" r="2.5" fill="#fff" opacity=".6"/></g><g transform="rotate(-2 1338.0 487.0)"><rect x="1222" y="398" width="232" height="178.0" fill="#FFFDFB" filter="url(#soft)"/><svg x="1230" y="406" width="216" height="162" viewBox="0 0 240 180"><use href="#t-lipstick"/></svg><circle cx="1338.0" cy="404" r="8" fill="#D94A5E"/><circle cx="1336.0" cy="402" r="2.5" fill="#fff" opacity=".6"/></g>
+    <g transform="rotate(-2 1210 670)"><rect x="1060" y="632" width="300" height="72" fill="#FFF6D9" filter="url(#soft)"/><text x="1210" y="678" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="30" fill="#95465F">trends I’m watching</text><circle cx="1210" cy="636" r="7" fill="#D94A5E"/></g>
+    </svg>
+    <div class="books" role="group" aria-label="My favourite books">
+    <button type="button" class="spine" style="--c:#A85F78;--w:3.04cqw;--h:89%" aria-label="The Spanish Love Deception by Elena Armas" data-title="The Spanish Love Deception" data-author="Elena Armas" data-cover="book-spanish-love-deception.jpg" data-blurb="Catalina needs a date for her sister’s wedding in Spain, and fast. The only person who offers is Aaron Blackford, the colleague she can’t stand. A fake-dating romance about letting someone see the real you.">The Spanish Love Deception</button>
+    <button type="button" class="spine" style="--c:#646E8C;--w:2.75cqw;--h:82%" aria-label="Better Than the Movies by Lynn Painter" data-title="Better Than the Movies" data-author="Lynn Painter" data-cover="book-better-than-the-movies.jpg" data-blurb="Hopeless romantic Liz wants a movie-worthy love story with her childhood crush. To get it, she teams up with Wes, the annoying boy next door, and the plan doesn’t go the way she expected.">Better Than the Movies</button>
+    <button type="button" class="spine" style="--c:#57766F;--w:2.84cqw;--h:84%" aria-label="Nothing Like the Movies by Lynn Painter" data-title="Nothing Like the Movies" data-author="Lynn Painter" data-cover="book-nothing-like-the-movies.jpg" data-blurb="The sequel to Better Than the Movies, told by Wes. He broke Liz’s heart, and now that they’re at college together he’s determined to win her back with big rom-com gestures. Liz isn’t buying it.">Nothing Like the Movies</button>
+    <button type="button" class="spine" style="--c:#D8AC68;--w:3.23cqw;--h:76%;--ink:#3B2938" aria-label="The Love Hypothesis by Ali Hazelwood" data-title="The Love Hypothesis" data-author="Ali Hazelwood" data-cover="book-love-hypothesis.jpg" data-blurb="To convince her best friend she’s moved on, PhD student Olive kisses the first man she sees: Adam Carlsen, the department’s most intimidating professor. Then he agrees to fake-date her.">The Love Hypothesis</button>
+    <button type="button" class="spine" style="--c:#EBD3D9;--w:3.54cqw;--h:71%;--ink:#3B2938" aria-label="101 Essays That Will Change the Way You Think by Brianna Wiest" data-title="101 Essays That Will Change the Way You Think" data-author="Brianna Wiest" data-cover="book-101-essays.jpg" data-blurb="Short essays on self-awareness, habits and emotional intelligence: noticing the patterns in how you think, and choosing to change them.">101 Essays</button>
+    <button type="button" class="spine" style="--c:#5B4660;--w:2.65cqw;--h:79%" aria-label="Beach Read by Emily Henry" data-title="Beach Read" data-author="Emily Henry" data-cover="book-beach-read.jpg" data-blurb="A romance writer who has stopped believing in love and a literary novelist with writer’s block end up neighbours for the summer, and bet each other they can write in the other’s genre.">Beach Read</button>
+    <button type="button" class="spine" style="--c:#95465F;--w:2.94cqw;--h:87%" aria-label="Book Lovers by Emily Henry" data-title="Book Lovers" data-author="Emily Henry" data-cover="book-book-lovers.jpg" data-blurb="Literary agent Nora is everyone’s idea of the big-city villain in a romance novel. On a trip to a small town with her sister, she keeps running into Charlie, a brooding editor from back home.">Book Lovers</button>
+    <button type="button" class="spine" style="--c:#E8CB98;--w:3.13cqw;--h:92%;--ink:#3B2938" aria-label="People We Meet on Vacation by Emily Henry" data-title="People We Meet on Vacation" data-author="Emily Henry" data-cover="book-people-we-meet-on-vacation.jpg" data-blurb="Poppy and Alex are best friends who took one summer trip together every year, until something went wrong two years ago. Poppy plans one more vacation to fix it.">People We Meet on Vacation</button>
+    <button type="button" class="spine" style="--c:#33544F;--w:2.75cqw;--h:74%" aria-label="Fake Skating by Lynn Painter" data-title="Fake Skating" data-author="Lynn Painter" data-cover="book-fake-skating.jpg" data-blurb="Dani moves back to Minnesota for senior year and finds her childhood best friend Alec has become the town’s hockey star. When they’re forced to pretend to date, old feelings and family secrets come back up.">Fake Skating</button>
+    <button type="button" class="spine lean" style="--c:#C98A9C;--w:3.32cqw;--h:84%;--ink:#3B2938" aria-label="Everything I Know About Love by Dolly Alderton" data-title="Everything I Know About Love" data-author="Dolly Alderton" data-cover="book-everything-i-know-about-love.jpg" data-blurb="Dolly Alderton’s memoir of growing up in London: bad dates, big nights out, and the friendships that turn out to be the real love story.">Everything I Know About Love</button>
     </div>
-    <p class="now" aria-live="polite"></p>
+    <button type="button" class="hs hs-board" data-open="trends" aria-label="Look closer at my fashion and beauty trend board"></button>
+    <button type="button" class="hs hs-ipod" data-open="ipod" aria-label="Pick up my iPod to see the songs I’m listening to"><svg viewBox="0 0 60 100" aria-hidden="true"><defs><linearGradient id="ipodg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9D6DC"/></linearGradient></defs><rect x="1" y="1" width="58" height="98" rx="9" fill="url(#ipodg)" stroke="#C9C3CD" stroke-width="1.5"/><rect x="7" y="8" width="46" height="36" rx="3" fill="#2B2B30"/><rect x="9.5" y="10.5" width="41" height="31" rx="1.5" fill="#BFD8EE"/><rect x="11" y="15" width="38" height="4" fill="#4A8AD6"/><g fill="#7C93AA"><rect x="11" y="22" width="30" height="2.4"/><rect x="11" y="27" width="34" height="2.4"/><rect x="11" y="32" width="26" height="2.4"/></g><circle cx="30" cy="70" r="18" fill="#F4F2F5" stroke="#D5CFD8"/><circle cx="30" cy="70" r="6.5" fill="#FFFFFF" stroke="#D5CFD8"/></svg><span class="ping" aria-hidden="true"></span></button>
+    <span class="tag tag-books" aria-hidden="true">my favourite books</span>
+    <span class="tag tag-ipod" aria-hidden="true">songs on repeat</span>
    </div>
   </div>
  </div>
+ <p class="roomhint">Swipe to see the trend board.</p>
 </section>
 
 <section class="end" id="contact">
@@ -431,25 +487,72 @@ figcaption{font-size:1rem}
  </div>
 </section>
 </main>
+<div class="zoom" hidden role="dialog" aria-modal="true">
+ <button type="button" class="scrim" tabindex="-1" aria-label="Close"></button>
+ <button type="button" class="zclose">Close <span aria-hidden="true">✕</span></button>
+
+ <div class="zp zp-ipod" data-panel="ipod" hidden>
+  <div class="zcopy"><h3 id="zh-ipod">Songs I am obsessed with at the moment</h3><p>Pick a song for a 30-second preview. The wheel works too: skip with the arrows, play or pause in the centre.</p></div>
+  <div class="ipod">
+   <div class="screen">
+    <div class="bar"><span class="bar-state">Now listening</span><span class="batt" aria-hidden="true"></span></div>
+    <ol class="songs">
+        <li><button type="button" class="song" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/bb/5b/42bb5b21-2550-6205-bf3c-334b0e7d6199/mzaf_17462928687872215879.plus.aac.p.m4a" data-art="song-man-i-need.jpg" data-artist="Olivia Dean"><img src="song-man-i-need.jpg" alt="" loading="lazy"><span><b>Man I Need</b>Olivia Dean</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="song" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/99/e6/4999e60f-e2c7-b9f9-f1b7-aad74b787f21/mzaf_12717219127350994233.plus.aac.p.m4a" data-art="song-nice-to-each-other.jpg" data-artist="Olivia Dean"><img src="song-nice-to-each-other.jpg" alt="" loading="lazy"><span><b>Nice To Each Other</b>Olivia Dean</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="song" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/3e/67/d53e6714-03cb-7365-9351-c280e8abac35/mzaf_10316874145459051650.plus.aac.p.m4a" data-art="song-false-god.jpg" data-artist="Taylor Swift"><img src="song-false-god.jpg" alt="" loading="lazy"><span><b>False God</b>Taylor Swift</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="song" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/19/98/af1998ee-ed0e-4655-ec27-610c78dcb4fc/mzaf_18150537039377466708.plus.aac.p.m4a" data-art="song-aint-in-la.jpg" data-artist="ADÉLA"><img src="song-aint-in-la.jpg" alt="" loading="lazy"><span><b>Ain’t In LA</b>ADÉLA</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="song" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/97/06/d4970622-b87b-9af3-b375-21af92396852/mzaf_1443470814230920096.plus.aac.p.m4a" data-art="song-earrings.jpg" data-artist="Malcolm Todd"><img src="song-earrings.jpg" alt="" loading="lazy"><span><b>Earrings</b>Malcolm Todd</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="song" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f2/4a/6f/f24a6f6b-a979-f764-8637-285a168e6fe7/mzaf_14662801862387515821.plus.aac.p.m4a" data-art="song-barbaad.jpg" data-artist="The Rish &amp; Jubin Nautiyal"><img src="song-barbaad.jpg" alt="" loading="lazy"><span><b>Barbaad</b>The Rish &amp; Jubin Nautiyal</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="song" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/b0/33/43b0337b-7b7b-ac22-f480-efd488b1b729/mzaf_15425196939955671164.plus.aac.p.m4a" data-art="song-safarnama.jpg" data-artist="Lucky Ali"><img src="song-safarnama.jpg" alt="" loading="lazy"><span><b>Safarnama</b>Lucky Ali</span><i aria-hidden="true"></i></button></li>
+    </ol>
+    <div class="np"><span class="np-text" aria-live="polite">Pick a song</span><span class="np-bar"><i></i></span></div>
+   </div>
+   <div class="wheel">
+    <button type="button" class="w-menu" aria-label="Close">MENU</button>
+    <button type="button" class="w-prev" aria-label="Previous song"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M2 0h2v12H2zM13 0v12L4 6zM22 0v12l-9-6z"/></svg></button>
+    <button type="button" class="w-next" aria-label="Next song"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M20 0h2v12h-2zM11 0v12l9-6zM2 0v12l9-6z"/></svg></button>
+    <button type="button" class="w-play" aria-label="Play or pause"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M2 0v12l9-6zM14 0h3v12h-3zM19 0h3v12h-3z"/></svg></button>
+    <button type="button" class="w-hub" aria-label="Play or pause the selected song"></button>
+   </div>
+  </div>
+ </div>
+
+ <div class="zp zp-books paper" data-panel="books" hidden>
+  <h3 id="zh-books">I like reading in my free time, and these are my favourite books.</h3>
+  <div class="bookview" aria-live="polite">
+   <div class="cover"><img src="" alt=""><b class="bt"></b><small class="ba"></small></div>
+   <div class="backcover"><b class="bt2"></b><span class="ba2"></span><p class="bb"></p></div>
+  </div>
+  <div class="bnav"><button type="button" class="b-prev" aria-label="Previous book">←</button><span class="bcount"></span><button type="button" class="b-next" aria-label="Next book">→</button></div>
+ </div>
+
+ <div class="zp zp-trends paper" data-panel="trends" hidden>
+  <h3 id="zh-trends">Fashion and beauty trends</h3>
+  <p>I follow fashion and beauty trends closely, and I’m curious how they get predicted: what’s in for a particular season, and why. It’s the same question as analytics, really: what does the data say people will want next?</p>
+  <ul class="season">
+     <li><div class="viz"><svg viewBox="0 0 240 180" role="img" aria-label="A fan of fabric swatches running from pale lilac to deep purple"><use href="#t-purple"/></svg></div><p><b>The rise of purple</b>From pale lilac to deep plum, purple keeps showing up across runways, stores and beauty.</p></li>
+     <li><div class="viz"><svg viewBox="0 0 240 180" role="img" aria-label="Three pairs of shorts, each shorter than the last, under a line labelled economy that rises"><use href="#t-shorts"/></svg></div><p><b>Short shorts, strong economy</b>A newer take on the old hemline theory: the idea that men’s shorts get shorter when the economy is doing well.</p></li>
+     <li><div class="viz"><svg viewBox="0 0 240 180" role="img" aria-label="A heavy coat drawn faintly next to a light top on a clothes rail under a hot sun"><use href="#t-climate"/></svg></div><p><b>Climate and what we wear</b>Warmer, less predictable seasons are changing what gets designed and bought: lighter layers and fewer heavy coats.</p></li>
+     <li><div class="viz"><svg viewBox="0 0 240 180" role="img" aria-label="A lipstick next to two lines: economy falling while lipstick rises"><use href="#t-lipstick"/></svg></div><p><b>The lipstick effect</b>When money is tight, people tend to skip big purchases but still buy small treats, like a new lip product.</p></li>
+  </ul>
+ </div>
+</div>
 <nav class="rail" aria-label="Sections">
  <svg class="curl" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 46V30c0-8-14-6-14-15C6 6 18 2 24 8s0 14-8 11-6-12 4-14c9-2 15 6 12 13"/></svg>
  <div class="track"><i class="fill"></i></div>
  <ol>
   <li><a href="#experience"><span>Experience</span></a></li>
-  <li><a href="#about"><span>About</span></a></li>
   <li><a href="#work"><span>Work</span></a></li>
   <li><a href="#projects"><span>Projects</span></a></li>
-  <li><a href="#trends"><span>Trends</span></a></li>
-  <li><a href="#reading"><span>Reading</span></a></li>
-  <li><a href="#music"><span>Music</span></a></li>
+  <li><a href="#interests"><span>Outside class</span></a></li>
   <li><a href="#contact"><span>Contact</span></a></li>
  </ol>
 </nav>
-<style>@media (prefers-reduced-motion:reduce){.polaroid{transition:none}.deck.playing .record{animation:none}.arm,.spine,.sleeve{transition:none!important}.mail,.letter,.flap{transition:none!important}}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
+<style>@media (prefers-reduced-motion:reduce){.polaroid{transition:none}.bulb,.ping{animation:none}.stage,.zoom,.zp,.spine,.hs{transition:none!important}.mail,.letter,.flap{transition:none!important}}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-<script type="module" src="thread.js?v=12"></script>
+<script type="module" src="thread.js?v=13"></script>
 </body>
 </html>
